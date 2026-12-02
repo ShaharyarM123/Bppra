@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="BPPRA Official">
+  <rect width="256" height="256" rx="28" fill="#EFEAF6"/>
+  <circle cx="50" cy="54" r="32" fill="#DED4EE" opacity=".85"/>
+  <circle cx="206" cy="206" r="42" fill="#E4DBF1" opacity=".85"/>
+  <path d="M128 44l72 32H56z" fill="#6B4FA0" stroke="#2F2B27" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="56" y="76" width="144" height="112" rx="8" fill="#FFFDF8" stroke="#2F2B27" stroke-width="4"/>
+  <path d="M84 88v88M120 88v88M160 88v88M192 88v88" stroke="#2F2B27" stroke-width="7" stroke-linecap="round"/>
+  <path d="M46 188h164l12 24H34z" fill="#4A3A78" stroke="#2F2B27" stroke-width="4" stroke-linejoin="round"/>
+</svg>

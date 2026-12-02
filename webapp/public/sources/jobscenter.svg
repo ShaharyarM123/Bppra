@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="JobsCenter">
+  <rect width="256" height="256" rx="28" fill="#F6EDE6"/>
+  <circle cx="206" cy="54" r="32" fill="#EBD9CB" opacity=".85"/>
+  <circle cx="46" cy="206" r="42" fill="#EEDFD2" opacity=".85"/>
+  <path d="M96 76V62a18 18 0 0 1 18-18h28a18 18 0 0 1 18 18v14" fill="none" stroke="#2F2B27" stroke-width="8" stroke-linecap="round"/>
+  <rect x="42" y="76" width="172" height="126" rx="16" fill="#C96A4A" stroke="#2F2B27" stroke-width="4"/>
+  <path d="M42 122h172" stroke="#2F2B27" stroke-width="4"/>
+  <rect x="106" y="108" width="44" height="30" rx="8" fill="#FFFDF8" stroke="#2F2B27" stroke-width="4"/>
+  <path d="M42 156h172" stroke="#8E4329" stroke-width="4" opacity=".6"/>
+</svg>

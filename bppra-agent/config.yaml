@@ -1,0 +1,170 @@
+# ============================================================
+#  BPPRA + Government Jobs Tracker - Configuration
+#  100% FREE PROJECT - koi paid API / hosting / subscription nahi
+# ============================================================
+
+# Har job platform par KITNI baar retry karna hai
+# (requirement: "3 tries on every platform" - sab sources par same)
+retries: 3
+retry_delay_seconds: 3
+
+# ------------------------------------------------------------
+# DATE RANGE FILTER (kis date se kis date tak)
+# khali ("") chhod dein toh default_days use hote hain. YYYY-MM-DD
+# ------------------------------------------------------------
+filters:
+  date_from: ""          # e.g. 2026-11-01
+  date_to: ""            # e.g. 2026-11-26
+  default_days: 0        # 0 = sab active/available jobs save aur show hon (limit nahi)
+
+  # Punjab/KPK ads me sirf wo posts notify hon jo Balochistan
+  # walon ke liye apply-able hon (Open Merit / All Pakistan /
+  # Balochistan Quota). Punjab/KPK-domicile-only posts skip.
+  balochistan_eligible_only: true
+
+  # Agar quota samajh na aaye (PDF parse na ho) toh notify karein
+  notify_on_unknown_quota: true
+
+# ------------------------------------------------------------
+# CATEGORIES - title/text me in keywords se match hoga
+# ------------------------------------------------------------
+categories:
+  IT & Computer:
+    - mis
+    - information technology
+    - computer
+    - software
+    - hardware
+    - network
+    - data processing
+    - programmer
+    - system admin
+    - database
+    - website
+    - ics
+    - operator
+    - analyst
+    - information security
+    - cyber
+    - data entry
+  Finance & Accounts:
+    - finance
+    - accounts
+    - accountant
+    - audit
+    - revenue
+    - budget
+    - billing
+    - cashier
+    - b.com
+    - m.com
+  Admin & HR:
+    - admin
+    - human resource
+    - hr
+    - receptionist
+    - office assistant
+    - secretary
+    - office boy
+    - telephonist
+    - front desk
+    - clerical
+    - stenotypist
+    - stenographer
+    - typist
+  Engineering & Works:
+    - engineer
+    - civil
+    - electrical
+    - mechanical
+    - works
+    - construction
+    - surveyor
+    - architect
+    - technical
+  Support & Lower Staff:
+    - naib qasid
+    - security guard
+    - driver
+    - sweeper
+    - peon
+    - chowkidar
+    - gardener
+    - cook
+    - mess attendant
+    - photostat
+    - laboratory assistant
+    - data entry
+  Management & Director:
+    - director
+    - manager
+    - chief
+    - managing
+    - chairman
+    - advisor
+    - consultant
+    - head of
+    - team leader
+    - assistant director
+    - deputy director
+
+# ------------------------------------------------------------
+# SOURCES - har source evenly retries karega (retries setting)
+# ------------------------------------------------------------
+sources:
+  # --- BPPRA (original requirement) ---
+  bppra_official: true    # bppra.gob.pk (site abhi partially down - fallback ke sath)
+  jobscenter: true        # jobscenter.pk/bppra-jobs (verified working)
+  google_news: true       # Google News RSS - free API (verified working)
+  web_search: true        # DuckDuckGo - jobz.pk/pakistanjobs.pk links
+
+  # --- Government job websites (NEW) ---
+  # FPSC: free JSON API, federal posts, "[Balochistan Quota]" direct
+  fpsc: true
+  # NJP: National Job Portal - per-job API with Quota field
+  # (FPSC ke ads se NJP job IDs aati hain)
+  njp: true
+  # PPSC: Punjab jobs - ad PDF se quota/domicile check hota hai
+  # (Punjab seats jo Balochistan walon ke liye open hon)
+  ppsc: true
+  # BPSC: Balochistan Public Service Commission - hamesha eligible
+  bpsc: true
+  # KPPSC: KPK ads - sirf All Pakistan/Balochistan quota wale
+  kppsc: true
+
+# ------------------------------------------------------------
+# NOTIFICATIONS - teeno channels FREE
+# ------------------------------------------------------------
+notifications:
+  desktop: true         # Windows toast popup
+
+  ntfy:                 # Mobile popup - ntfy.sh (free push)
+    enabled: true
+    server: "https://ntfy.sh"
+    topic: "bppra-gov-jobs-7a9f2k"   # apna unique topic badlein!
+    # Phone par ntfy app install karein aur ye topic subscribe karein
+
+  whatsapp:             # WhatsApp group me alert (free, best-effort)
+    enabled: false      # login set karne ke baad true karein
+    group_name: ""      # EXACT group name, e.g. "Family Jobs"
+    profile_dir: "wa_profile"   # QR login session yahan save hota hai
+
+  web_push:
+    enabled: true       # Visitor opt-in. VAPID key setup: see README.md.
+
+  # Maximum individual alerts per run. Above this, send one summary.
+  max_per_run: 8
+
+# ------------------------------------------------------------
+# SCHEDULE - auto-run (start_all.bat / --watch mode)
+# ------------------------------------------------------------
+schedule:
+  interval_minutes: 30   # --watch mode. Task Scheduler scripts use 30 minutes.
+
+# Detail page/PDF fetch karke apply-info (HR naam/phone/email) extract
+# karne ki max jobs per run (har nayi job ka detail padha jata hai)
+enrich_max_per_run: 12
+
+# Pehle run me purana data baseline ban jaye, notification na aaye
+# (warna pehle run par 100+ purani jobs ka popup ayega)
+notify_on_first_run: false

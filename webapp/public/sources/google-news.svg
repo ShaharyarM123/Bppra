@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Google News">
+  <rect width="256" height="256" rx="28" fill="#E9F1F7"/>
+  <circle cx="206" cy="54" r="32" fill="#D5E6F2" opacity=".85"/>
+  <circle cx="46" cy="206" r="42" fill="#DCEAF4" opacity=".85"/>
+  <rect x="44" y="62" width="150" height="136" rx="12" fill="#FFFDF8" stroke="#2F2B27" stroke-width="4"/>
+  <path d="M60 86h74M60 106h118M60 126h118M60 146h118M60 166h84" stroke="#9FB6C6" stroke-width="7" stroke-linecap="round"/>
+  <rect x="146" y="80" width="48" height="40" rx="7" fill="#4285F4" stroke="#2F2B27" stroke-width="4"/>
+  <path d="M206 118a44 44 0 0 1-44 44" fill="none" stroke="#2F2B27" stroke-width="6" stroke-linecap="round"/>
+</svg>

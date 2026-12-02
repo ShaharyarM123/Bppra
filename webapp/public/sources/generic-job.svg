@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Government job">
+  <rect width="256" height="256" rx="28" fill="#F1EFEA"/>
+  <circle cx="52" cy="54" r="32" fill="#E3DFD5" opacity=".85"/>
+  <circle cx="206" cy="206" r="42" fill="#E8E4DA" opacity=".85"/>
+  <rect x="66" y="44" width="124" height="168" rx="14" fill="#FFFDF8" stroke="#2F2B27" stroke-width="4"/>
+  <path d="M92 84h72M92 110h72M92 136h46" stroke="#A79E8E" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="158" cy="168" r="26" fill="#C96A4A" stroke="#2F2B27" stroke-width="4"/>
+  <path d="M147 168l8 8 15-17" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

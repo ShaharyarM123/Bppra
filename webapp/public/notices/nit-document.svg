@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="NIT notice document">
+  <rect width="256" height="256" rx="28" fill="#E7F2F1"/>
+  <circle cx="48" cy="55" r="30" fill="#CBE3E1" opacity=".8"/>
+  <circle cx="208" cy="206" r="42" fill="#D5E9E6" opacity=".8"/>
+  <rect x="58" y="34" width="116" height="166" rx="12" fill="#FFFDF8" stroke="#1D4E55" stroke-width="4"/>
+  <rect x="80" y="58" width="72" height="12" rx="6" fill="#2D7C82"/>
+  <path d="M80 88h72M80 108h72M80 128h48M80 148h60" stroke="#8EB5B3" stroke-width="6" stroke-linecap="round"/>
+  <rect x="142" y="160" width="56" height="45" rx="8" fill="#F2C572" stroke="#1D4E55" stroke-width="4"/>
+  <path d="M154 177h32M154 191h20" stroke="#1D4E55" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(168 48) rotate(-12)">
+    <path d="M0 24h33v26a18 18 0 0 1-18 18H18A18 18 0 0 1 0 50V24z" fill="#2D7C82" stroke="#1D4E55" stroke-width="4"/>
+    <path d="M33 30h18a10 10 0 0 1 0 20H28" fill="none" stroke="#1D4E55" stroke-width="4" stroke-linecap="round"/>
+    <path d="M12 24V8h11v16" fill="#F2C572" stroke="#1D4E55" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-14 14L4 26M-14 68L4 54" stroke="#1D4E55" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M42 200h18M52 180v40" stroke="#1D4E55" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+</svg>

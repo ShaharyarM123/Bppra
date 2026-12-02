@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Bidding document">
+  <rect width="256" height="256" rx="28" fill="#F5EEE2"/>
+  <circle cx="204" cy="54" r="34" fill="#E7D5BE" opacity=".7"/>
+  <circle cx="48" cy="208" r="44" fill="#EFE0CB" opacity=".65"/>
+  <rect x="58" y="38" width="118" height="154" rx="12" fill="#FFFDF8" stroke="#2F2B27" stroke-width="4"/>
+  <path d="M82 70h70M82 91h70M82 112h46M82 133h58M82 154h38" stroke="#9A8E7D" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="151" cy="158" r="25" fill="#C96A4A" stroke="#2F2B27" stroke-width="4"/>
+  <path d="M141 158l7 7 14-16" fill="none" stroke="#FFFDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-34 184 91)">
+    <rect x="168" y="58" width="26" height="58" rx="8" fill="#D9A35F" stroke="#2F2B27" stroke-width="4"/>
+    <rect x="160" y="48" width="42" height="18" rx="8" fill="#B97842" stroke="#2F2B27" stroke-width="4"/>
+    <rect x="174" y="116" width="14" height="46" rx="7" fill="#71513A" stroke="#2F2B27" stroke-width="4"/>
+  </g>
+  <path d="M38 44l10 6M34 70l12 2M196 178l11 7" stroke="#2F2B27" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+</svg>

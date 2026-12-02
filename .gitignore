@@ -1,0 +1,33 @@
+# ---- Node / webapp ----
+node_modules/
+dist/
+.next/
+.vite/
+*.local
+
+# ---- Python / bppra-agent ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- Secrets & env (kabhi push nahi) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/web_push_vapid.pem
+
+# ---- Generated data (dobara scrape se ban jata hai) ----
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- Logs / OS ----
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
