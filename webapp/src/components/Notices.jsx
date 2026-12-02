@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import SavedJobs from './SavedJobs'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
 const PAGE_SIZE = 12
@@ -78,8 +79,9 @@ const sectionGuide = (section) => SECTION_GUIDE[section] || {
   detail: 'Official BPPRA notice.',
 }
 
-export default function Notices({ feed }) {
+export default function Notices({ feed, jobsApi }) {
   const { posts, meta, error, loading, refreshing, refreshMessage, refresh } = feed
+  const [view, setView] = useState('notices')
   const [q, setQ] = useState('')
   const [section, setSection] = useState('all')
   const [docType, setDocType] = useState('all')
@@ -138,13 +140,65 @@ export default function Notices({ feed }) {
 
   const withFilter = (fn) => (event) => { setPage(0); fn(event.target.value) }
 
+  const head = (
+    <div className="sec-head jobs-head notices-head">
+      <h1>{view === 'saved' ? 'Saved jobs' : 'BPPRA tenders & notices'}</h1>
+      <p>
+        {view === 'saved'
+          ? 'Pehle se scrape ki hui har job yahan mehfooz rehti hai — naya run inhe mitata nahi. Dropdown se filter karein, scroll ki zaroorat nahi.'
+          : 'Direct posting and document URLs from the new BPPRA site — filter before you open.'}
+      </p>
+    </div>
+  )
+
+  const tabs = (
+    <div className="sub-tabs" role="tablist" aria-label="Notices and saved jobs">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={view === 'notices'}
+        className={`sub-tab${view === 'notices' ? ' active' : ''}`}
+        onClick={() => setView('notices')}
+      >
+        📑 Notices <span className="sub-tab-count">{posts.length}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={view === 'saved'}
+        className={`sub-tab${view === 'saved' ? ' active' : ''}`}
+        onClick={() => setView('saved')}
+      >
+        💾 Saved jobs <span className="sub-tab-count">{jobsApi?.jobs?.length ?? 0}</span>
+      </button>
+    </div>
+  )
+
+  // Saved jobs never depend on the notices feed, so they render on their own.
+  if (view === 'saved') {
+    return (
+      <section className="jobs notices" id="notices">
+        <div className="wrap">
+          {head}
+          {tabs}
+          {jobsApi ? (
+            <SavedJobs api={jobsApi} />
+          ) : (
+            <div className="feed-empty">
+              <b>Saved jobs feed unavailable.</b>
+              <p><code>python api_server.py</code> chalayen — list apne aap load ho jayegi.</p>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className="jobs notices" id="notices">
       <div className="wrap">
-        <div className="sec-head jobs-head notices-head">
-          <h1>BPPRA tenders &amp; notices</h1>
-          <p>Direct posting and document URLs from the new BPPRA site — filter before you open.</p>
-        </div>
+        {head}
+        {tabs}
 
         {sections.length > 0 && (
           <div className="notice-guide" aria-label="What each section means">
