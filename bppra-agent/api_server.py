@@ -3,6 +3,7 @@
 import json
 import os
 import sqlite3
+import sys
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -282,11 +283,35 @@ class Handler(BaseHTTPRequestHandler):
             self._send(503, {"error": "Service temporarily unavailable"}, push=True)
 
 
+class HireLoomServer(ThreadingHTTPServer):
+    """ThreadingHTTPServer that stays quiet when clients hang up mid-request."""
+
+    def handle_error(self, request, client_address):
+        # Browsers, the Vite dev proxy and AbortController cancels drop
+        # in-flight connections all the time (WinError 10053 / 10054).
+        # That is the client hanging up, not a server fault, so the full
+        # traceback is noise. Any other exception still prints normally.
+        if isinstance(sys.exc_info()[1], (
+            ConnectionAbortedError,
+            ConnectionResetError,
+            BrokenPipeError,
+            TimeoutError,
+        )):
+            return
+        super().handle_error(request, client_address)
+
+
 def main():
     storage.initialize()
     print(f"HireLoom API -> http://localhost:{PORT}/jobs")
     print(f"Database    -> {storage.DB_PATH}")
-    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
+    server = HireLoomServer((HOST, PORT), Handler)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nHireLoom API stopped (Ctrl+C).")
+    finally:
+        server.server_close()
 
 
 if __name__ == "__main__":
