@@ -39,6 +39,7 @@ Vite `/api` ko `http://127.0.0.1:8787` par proxy karta hai, is liye API pehle ch
 - `/notices/` — BPPRA Tenders, EOI, RFP, PreQualification — har link ki definition aur direct document URL ke saath
 - `/live-scraping/` — agent console, start button aur live discovered job cards
 - Har job/notice card par **⏰ Remind me later** — quick time (1 ghanta, Kal 9 AM…) ya custom time; due par **Gmail email** (warna Windows desktop popup) par reminder. Dono panels me **⏰ Reminders** tab me pending/sent list aur cancel.
+- Footer me **📧 Job alerts on email** subscription box — visitor apna email dale, har naye jobs run par uske inbox me digest (aapke Gmail se). Unsubscribe ek click me.
 
 ## Reminders ke liye Gmail setup (optional)
 

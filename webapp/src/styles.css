@@ -1283,6 +1283,46 @@ footer p { margin: .7rem 0 0; font-size: .92rem; max-width: 320px; color: var(--
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
 
+/* footer email subscription box */
+.f-sub { max-width: 300px; width: 100% }
+.f-sub > b { display: block; color: var(--text); font-size: .95rem; margin-bottom: .3rem }
+.f-sub p { margin: 0 0 .7rem; font-size: .86rem; color: var(--text-2) }
+.f-sub-form { display: flex; gap: .45rem }
+.f-sub-form input {
+  flex: 1; min-width: 0;
+  font: inherit; font-size: .86rem;
+  padding: .5rem .7rem;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--card); color: var(--text);
+}
+.f-sub-form input:focus { outline: 2px solid color-mix(in srgb, var(--text) 35%, transparent); outline-offset: 1px }
+.f-sub-form button {
+  font: inherit; font-size: .86rem; font-weight: 700;
+  padding: .5rem .95rem;
+  border: 1px solid var(--btn); border-radius: 8px;
+  background: var(--btn); color: var(--btn-text);
+  cursor: pointer; white-space: nowrap;
+}
+.f-sub-form button:disabled { opacity: .6; cursor: default }
+.f-sub-done {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .55rem;
+  font-size: .86rem; color: var(--text);
+}
+.f-sub-done b { overflow-wrap: anywhere }
+.f-sub-done button {
+  font: inherit; font-size: .78rem; font-weight: 700;
+  padding: .28rem .7rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: transparent; color: var(--text-2);
+  cursor: pointer;
+}
+.f-sub-done button:hover { border-color: var(--text-2); color: var(--text) }
+.f-sub-msg { display: block; margin-top: .5rem; font-size: .8rem; line-height: 1.45 }
+.f-sub-msg.ok { color: #17673e }
+.f-sub-msg.err { color: #b45309 }
+:root[data-theme='dark'] .f-sub-msg.ok { color: #6ee7b7 }
+:root[data-theme='dark'] .f-sub-msg.err { color: #fbbf24 }
+
 /* ------------------------------ REVEAL MOTION ------------------------------ */
 .reveal {
   opacity: 0; transform: translate3d(0, 28px, 0);

@@ -1,4 +1,5 @@
 import { useReveal } from '../hooks/useReveal'
+import SubscribeBox from './SubscribeBox'
 
 export default function Footer() {
   const [ref, inView] = useReveal()
@@ -22,6 +23,7 @@ export default function Footer() {
             <a href="/#contact">Contact</a>
             <a href="#top">Back to top ↑</a>
           </nav>
+          <SubscribeBox />
         </div>
         <div className={`copy reveal ${inView ? 'in' : ''}`} style={{ '--d': '120ms' }}>
           <span>© {new Date().getFullYear()} HireLoom. All rights reserved.</span>

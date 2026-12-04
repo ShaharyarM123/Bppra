@@ -23,6 +23,7 @@ import yaml
 
 import filters
 import storage
+import subscribers
 from scraper import bppra, gov, notices
 from scraper.enrich import enrich_job
 from scraper.extractor import extract_contact
@@ -239,6 +240,17 @@ def run_once(cfg) -> tuple:
     storage.record_run(len(new_jobs), notified, ok, failed)
     print(f"\nNayi jobs: {len(new_jobs)} | Notifications: {notified} "
           f"| Time: {time.time()-t0:.1f}s")
+    # Email subscribers ko digest (SMTP configured ho tabhi — warna skip).
+    if new_jobs:
+        try:
+            sent, failed_digest, skipped = subscribers.send_digest(cfg, new_jobs)
+            if skipped:
+                print(f"Email digest skip: {skipped}")
+            else:
+                print(f"Email digest: {sent} subscribers ko bheja"
+                      + (f", {failed_digest} fail" if failed_digest else ""))
+        except Exception as e:  # noqa: BLE001 - digest fail ho to run na ruke
+            print(f"[EMAIL-DIGEST] fail: {e}")
     if failed:
         print(f"Failed sources: {', '.join(failed)}")
     if new_jobs:

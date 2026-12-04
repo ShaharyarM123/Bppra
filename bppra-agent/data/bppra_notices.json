@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T14:40:29+00:00",
-  "count": 38,
+  "generated_at": "2026-12-04T15:10:33+00:00",
+  "count": 36,
   "sections_ok": [
     "Tenders",
     "EOI",
@@ -27,7 +27,7 @@
       ],
       "id": "9bda86c16cad",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -51,7 +51,7 @@
       ],
       "id": "d35eef827c13",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -75,7 +75,7 @@
       ],
       "id": "ad5ff825502e",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -99,7 +99,7 @@
       ],
       "id": "080b47c57d2f",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -123,7 +123,7 @@
       ],
       "id": "b0ebf6003a18",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -147,7 +147,7 @@
       ],
       "id": "1f2ee7ae1d06",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -171,7 +171,7 @@
       ],
       "id": "08df67e689f6",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -195,7 +195,7 @@
       ],
       "id": "e3cb27516823",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -219,7 +219,7 @@
       ],
       "id": "d34bb96af1f4",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -243,7 +243,7 @@
       ],
       "id": "97340ab3df07",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -267,7 +267,7 @@
       ],
       "id": "8ed0027aa437",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -295,7 +295,7 @@
       ],
       "id": "a8f9efe1c1fd",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -320,7 +320,7 @@
       ],
       "id": "bee62f6ef857",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -348,7 +348,7 @@
       ],
       "id": "025eaaf667c6",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -377,7 +377,7 @@
       ],
       "id": "10950f0bba11",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -406,7 +406,7 @@
       ],
       "id": "5651dd8d3a0f",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -435,7 +435,7 @@
       ],
       "id": "35a913f06eea",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -460,7 +460,7 @@
       ],
       "id": "1d73aeee3caa",
       "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -484,7 +484,7 @@
       ],
       "id": "26bd491b50f4",
       "first_seen": "2026-12-04T13:10:26+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -508,7 +508,7 @@
       ],
       "id": "a64f79c588e0",
       "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -536,7 +536,7 @@
       ],
       "id": "759d978abc59",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -561,7 +561,7 @@
       ],
       "id": "07e09f2ead78",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -585,7 +585,7 @@
       ],
       "id": "b349a6b8362d",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -609,7 +609,7 @@
       ],
       "id": "3f30fc97c79c",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -633,7 +633,7 @@
       ],
       "id": "725dff08d049",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -657,7 +657,7 @@
       ],
       "id": "1752f82114a8",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -681,7 +681,7 @@
       ],
       "id": "be725d78f668",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -705,7 +705,7 @@
       ],
       "id": "3c9d96f6f098",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -714,56 +714,32 @@
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627111227683 WSS 1) D/D OF BORE WITH CONSTT: OF W.TANK WSS KILLI ABDUL QADIR JANGLE 2)D/D OF BORE WSS KILLI SAADULLAH TAGAZAI 3)D/D OF BORE WSS KILLI ALAM ZAIB JANGLE 4) D/D OF BORE WSS KILLI ALI DOST SIA TAGAZAI 5) D/D OF BORE WITH CONSTT: OF W.TANK WSS KILLI MUHAMMAD YOUSUF S/O ABDUL GHANI NAROO 6)D/D OF BORE WITH W.TANK WSS KILLI BANGULZAI FIDA AHMED 7) D/D OF BORE FOR WSS SHAWANI. (UNDR PSDP-NO-4424Z2026.2632 FOR THE YEAR 2026-27 ( PACKAGE -1) (Small Civil Works upto 25 Million PKR)",
-      "ref_no": "TSE-2627111227683",
+      "title": "TSE-2627111227983 WSS 1) S/INSTT: OF SOLAR SYSTEM U/C NAGUT 2) S/INSTT: OF SOLAR SYSTEM U/C RASKOH 3) S/INSTT: OF SOLAR SYSTEM U/C ULMARK (UNDR PSDP-NO-4424Z2026.2632 FOR THE YEAR 2026-27 (PACKAGE-6) (Small Civil Works upto 25 Million PKR)",
+      "ref_no": "TSE-2627111227983",
       "department": "Public Health Engineering",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106494"
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106510"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106494"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106510"
         },
         {
           "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/eb11fece-3805-45dd-add9-3f621c7d2e34.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/86d20665-bffd-4516-ba07-292fbf60f4e7.pdf"
         }
       ],
-      "id": "994a28f532eb",
-      "first_seen": "2026-12-04T14:40:29+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "id": "d311e4640668",
+      "first_seen": "2026-12-04T15:10:33+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106494"
-    },
-    {
-      "section": "Tenders",
-      "title": "TSE-2627111228932 Services for Upgradation and Development of New Modules for PMTS",
-      "ref_no": "TSE-2627111228932",
-      "department": "Planning & Development Department",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106600"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106600"
-        }
-      ],
-      "id": "273b00e49d87",
-      "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106600"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106510"
     },
     {
       "section": "Tenders",
@@ -782,41 +758,12 @@
       ],
       "id": "acf13d3b65cd",
       "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
       ],
       "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=105943"
-    },
-    {
-      "section": "Tenders",
-      "title": "TSE-2627121230743 CONSTRUCTION OF DISTRICT EMERGENCY OPERATION CENTRE (DEOC) AT PDMA HEAD OFFICE QUETTA (Small Civil Works upto 25 Million PKR)",
-      "ref_no": "TSE-2627121230743",
-      "department": "Provincial Disaster Management Authority(PDMA)",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106759"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106759"
-        },
-        {
-          "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/34ef96d6-fba8-4d1e-9fe3-3732ce7eb1c8.pdf"
-        }
-      ],
-      "id": "7af47b467731",
-      "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document",
-        "BOQ Document"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106759"
     },
     {
       "section": "Tenders",
@@ -839,7 +786,7 @@
       ],
       "id": "88fcf546bd3f",
       "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -868,7 +815,7 @@
       ],
       "id": "fc86ee705ca5",
       "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -893,7 +840,7 @@
       ],
       "id": "ae0b812b66ea",
       "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -921,7 +868,7 @@
       ],
       "id": "05b843c6e162",
       "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -950,7 +897,7 @@
       ],
       "id": "d64ae44a9c25",
       "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -960,32 +907,27 @@
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627121231203 Repair and Renovation of DIG Office Building Sibi- FY 2026-27 (Small Civil Works upto 25 Million PKR)",
-      "ref_no": "TSE-2627121231203",
-      "department": "Police Department",
+      "title": "TSE-2627121231392-P2 REPAIR OF MACHINARY AND EQIUIPMWNETS",
+      "ref_no": "TSE-2627121231392-P2",
+      "department": "Health Department",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106802"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106818"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106802"
-        },
-        {
-          "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/68addb13-116a-44a2-8ebb-ea8b7584e089.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106818"
         }
       ],
-      "id": "05b6bee68669",
-      "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "id": "75b76a6e6095",
+      "first_seen": "2026-12-04T15:10:33+00:00",
+      "scraped_at": "2026-12-04T15:10:33+00:00",
       "types": [
         "Bidding Document",
-        "NIT Document",
-        "BOQ Document"
+        "NIT Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106802"
+      "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106818"
     }
   ]
 }

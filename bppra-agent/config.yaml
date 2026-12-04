@@ -152,12 +152,14 @@ notifications:
   web_push:
     enabled: true       # Visitor opt-in. VAPID key setup: see README.md.
 
-  email:                # Gmail SMTP - reminders seedha email par (free, roz 500)
+  email:                # Gmail SMTP - reminders + job digest (free, roz 500)
     enabled: true
     host: "smtp.gmail.com"
     port: 587
     username: ""        # apna Gmail address, e.g. you@gmail.com
-    to: ""              # jahan reminder chahiye (default = username)
+    to: ""              # reminders jahan chahiye (default = username)
+    site_url: ""        # digest me link, e.g. https://aapki-site.com (dev: khaali)
+    max_subscribers_per_run: 50   # digest safety cap (Gmail limit 500/roz)
     # Password YAML ME MAT likhein! bppra-agent/.env file me rakhein:
     #   HIRELOOM_SMTP_PASSWORD=xxxxxxxxxxxxxxxx
     # (.env gitignored hai). Gmail App Password: myaccount.google.com/apppasswords

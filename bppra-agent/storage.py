@@ -80,6 +80,14 @@ CREATE TABLE IF NOT EXISTS reminders (
     sent_at TEXT
 );
 CREATE INDEX IF NOT EXISTS reminders_due ON reminders(status, remind_at);
+CREATE TABLE IF NOT EXISTS subscribers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE,
+    status TEXT NOT NULL DEFAULT 'active',
+    source TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    unsubscribed_at TEXT
+);
 CREATE INDEX IF NOT EXISTS alerts_due ON alert_outbox(due_at, lease_until);
 """
 

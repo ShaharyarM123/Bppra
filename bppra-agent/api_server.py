@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import reminders
 import storage
+import subscribers
 from main import load_config
 from notify import emailer, web_push
 from live_scraper import live_engine
@@ -232,7 +233,7 @@ class Handler(BaseHTTPRequestHandler):
         push = path.startswith("/push/")
         try:
             if path == "/":
-                self._send(200, {"name": "HireLoom API", "endpoints": ["/jobs", "/jobs/after", "/notices", "/reminders", "/status", "/notifications", "/scrape/status", "/scrape/stream"]})
+                self._send(200, {"name": "HireLoom API", "endpoints": ["/jobs", "/jobs/after", "/notices", "/reminders", "/subscribers", "/status", "/notifications", "/scrape/status", "/scrape/stream"]})
             elif path == "/jobs":
                 jobs = get_jobs(query.get("limit", [100])[0])
                 self._send(200, {"jobs": jobs, "count": len(jobs)})
@@ -250,6 +251,15 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, get_notices(query.get("limit", [500])[0]))
             elif path == "/reminders":
                 self._send(200, get_reminders(query.get("kind", [None])[0]))
+            elif path == "/subscribers":
+                items = subscribers.list_subscribers()
+                cfg = emailer.smtp_config(load_config())
+                self._send(200, {
+                    "subscribers": items,
+                    "count": len(items),
+                    "active": sum(1 for s in items if s["status"] == "active"),
+                    "email_configured": emailer.configured(cfg),
+                })
             elif path == "/status":
                 self._send(200, get_status())
             elif path == "/scrape/status":
@@ -281,7 +291,7 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as error:  # noqa: BLE001
                 self._send(503, {"ok": False, "error": str(error)})
             return
-        if path in ("/reminders", "/reminders/cancel"):
+        if path in ("/reminders", "/reminders/cancel", "/subscribe", "/unsubscribe"):
             try:
                 length = int(self.headers.get("Content-Length", 0))
                 if not (0 < length <= 4096) or self.headers.get_content_type() != "application/json":
@@ -295,6 +305,11 @@ class Handler(BaseHTTPRequestHandler):
                     reminder, delivery = reminders.create(payload, config)
                     self._send(200, {"ok": True, "reminder": reminder,
                                      "delivery": delivery})
+                elif path == "/subscribe":
+                    result = subscribers.subscribe(payload, config)
+                    self._send(200, result)
+                elif path == "/unsubscribe":
+                    self._send(200, {"ok": subscribers.unsubscribe(payload)})
                 else:
                     rid = payload.get("id")
                     if not isinstance(rid, int):

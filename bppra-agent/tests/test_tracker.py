@@ -20,6 +20,7 @@ import filters
 import main
 import reminders
 import storage
+import subscribers
 from datetime import datetime, timedelta, timezone
 from notify import delivery, web_push
 from scraper import gov
@@ -335,6 +336,68 @@ class ReminderTests(unittest.TestCase):
         self.assertEqual(created["id"], listing["reminders"][0]["id"])
         self.assertFalse(listing["email_configured"])
         self.assertTrue(reminders.cancel(created["id"]))
+
+
+class SubscriberTests(unittest.TestCase):
+    def setUp(self):
+        temp = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.object(storage, "DB_PATH", Path(temp) / "jobs.db"))
+        storage.initialize()
+        self.cfg = {"notifications": {"email": {
+            "enabled": True, "username": "me@gmail.com", "password": "x"}}}
+
+    def test_subscribe_validates_normalizes_and_dedupes(self):
+        with self.assertRaises(ValueError):
+            subscribers.subscribe({"email": "not-an-email"}, self.cfg)
+        first = subscribers.subscribe(
+            {"email": "  Friend@Example.COM ", "source": "footer"}, self.cfg)
+        self.assertTrue(first["ok"])
+        self.assertEqual("friend@example.com", first["subscriber"]["email"])
+        self.assertFalse(first["welcome_sent"])  # SMTP configured nahi
+        again = subscribers.subscribe({"email": "friend@example.com"}, self.cfg)
+        self.assertEqual(first["subscriber"]["id"], again["subscriber"]["id"])
+        self.assertEqual(1, len(subscribers.list_subscribers()))
+
+    def test_unsubscribe_and_reactivate(self):
+        subscribers.subscribe({"email": "a@b.com"}, self.cfg)
+        self.assertTrue(subscribers.unsubscribe({"email": "A@B.com"}))
+        self.assertFalse(subscribers.unsubscribe({"email": "a@b.com"}))
+        self.assertEqual([], subscribers.active_emails())
+        subscribers.subscribe({"email": "a@b.com"}, self.cfg)
+        self.assertEqual(["a@b.com"], subscribers.active_emails())
+
+    def test_digest_sends_only_to_active_and_caps_jobs(self):
+        subscribers.subscribe({"email": "one@x.com"}, self.cfg)
+        subscribers.subscribe({"email": "two@x.com"}, self.cfg)
+        subscribers.unsubscribe({"email": "two@x.com"})
+        jobs = [{"title": f"Job {i}", "source": "FPSC"} for i in range(15)]
+        with patch.object(subscribers.emailer, "configured", return_value=True), \
+             patch.object(subscribers.emailer, "send", return_value=(True, "ok")) as send:
+            sent, failed, skipped = subscribers.send_digest(self.cfg, jobs)
+        self.assertEqual((1, 0, None), (sent, failed, skipped))
+        self.assertEqual(1, send.call_count)
+        self.assertEqual("one@x.com", send.call_args.kwargs["to"])
+        body = send.call_args.args[2]
+        self.assertIn("Nayi jobs mili: 15", body)
+        self.assertIn("Job 0", body)
+        self.assertNotIn("Job 10", body)  # digest cap = 10
+
+    def test_digest_skips_without_smtp_or_jobs(self):
+        self.assertEqual((0, 0, "koi nayi job nahi"),
+                         subscribers.send_digest(self.cfg, []))
+        subscribers.subscribe({"email": "a@b.com"}, self.cfg)
+        with patch.object(subscribers.emailer, "configured", return_value=False):
+            reason = subscribers.send_digest(self.cfg, [{"title": "x"}])[2]
+        self.assertIn("SMTP", reason)
+
+    def test_api_subscribe_roundtrip(self):
+        result = api_server.subscribers.subscribe(
+            {"email": "api@x.com", "source": "footer"}, self.cfg)
+        self.assertTrue(result["ok"])
+        listing = api_server.subscribers.list_subscribers()
+        self.assertEqual(1, len(listing))
+        self.assertEqual("active", listing[0]["status"])
+        self.assertTrue(api_server.subscribers.unsubscribe({"email": "api@x.com"}))
 
 
 if __name__ == "__main__":
