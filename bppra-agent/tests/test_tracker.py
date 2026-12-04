@@ -18,7 +18,9 @@ from requests import Response, Session
 import api_server
 import filters
 import main
+import reminders
 import storage
+from datetime import datetime, timedelta, timezone
 from notify import delivery, web_push
 from scraper import gov
 
@@ -241,6 +243,98 @@ class TrackerTests(unittest.TestCase):
             [item] = api_server.get_jobs()
             self.assertEqual("Legacy job", item["title"])
             self.assertIsNone(item["contact_email"])
+
+
+class ReminderTests(unittest.TestCase):
+    def setUp(self):
+        temp = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.object(storage, "DB_PATH", Path(temp) / "jobs.db"))
+        storage.initialize()
+        self.cfg = {"notifications": {"email": {
+            "enabled": True, "username": "", "password": ""}}}
+        self.desktop = self.enterContext(
+            patch.object(reminders, "send_desktop", return_value=True))
+
+    def test_create_pending_future_then_cancel(self):
+        with self.assertRaises(ValueError):
+            reminders.create(
+                {"kind": "job", "title": "Too far",
+                 "remind_at": "2099-01-01T09:00:00+00:00"},
+                self.cfg,
+            )
+        reminder, delivery = reminders.create(
+            {"kind": "job", "item_id": "j-1", "title": "Apply by Friday",
+             "url": "https://example.com/1", "note": "call HR",
+             "remind_at": (datetime.now(timezone.utc)
+                           + timedelta(days=3)).isoformat(timespec="seconds")},
+            self.cfg,
+        )
+        self.assertEqual("pending", reminder["status"])
+        self.assertIsNone(delivery)
+        self.assertEqual([reminder["id"]],
+                         [r["id"] for r in reminders.list_reminders("job")])
+        self.assertTrue(reminders.cancel(reminder["id"]))
+        self.assertFalse(reminders.cancel(reminder["id"]))
+        self.assertEqual("cancelled",
+                         reminders.list_reminders()[0]["status"])
+
+    def test_send_now_uses_desktop_fallback_when_smtp_empty(self):
+        reminder, delivery = reminders.create(
+            {"kind": "notice", "title": "Tender closing today",
+             "url": "https://example.com/n", "send_now": True},
+            self.cfg,
+        )
+        self.assertEqual("sent", reminder["status"])
+        self.assertEqual("desktop", reminder["channel"])
+        self.assertTrue(delivery["ok"])
+        self.desktop.assert_called_once()
+        # dobara fire nahi hoga
+        self.assertIsNone(reminders.fire_one(reminder["id"], self.cfg))
+        self.assertEqual([], reminders.fire_due(self.cfg))
+
+    def test_fire_due_delivers_only_past_and_pending(self):
+        soon, _ = reminders.create(
+            {"kind": "job", "title": "Due soon",
+             "remind_at": (datetime.now(timezone.utc)
+                           + timedelta(hours=1)).isoformat(timespec="seconds")},
+            self.cfg,
+        )
+        with storage.connect() as conn:
+            conn.execute(
+                "UPDATE reminders SET remind_at=? WHERE id=?",
+                (reminders._fmt(datetime.now(timezone.utc)
+                                - timedelta(minutes=1)),
+                 soon["id"]),
+            )
+        fired = reminders.fire_due(self.cfg)
+        self.assertEqual([soon["id"]], [rid for rid, _ in fired])
+        self.assertEqual("sent", reminders.get(soon["id"])["status"])
+        self.assertEqual([], reminders.fire_due(self.cfg))
+
+    def test_validation_errors(self):
+        for payload in (
+            {"kind": "other", "title": "x"},
+            {"kind": "job", "title": ""},
+            {"kind": "job", "title": "x", "remind_at": "not-a-date"},
+        ):
+            with self.subTest(payload=payload):
+                with self.assertRaises(ValueError):
+                    reminders.create(payload, self.cfg)
+        with self.assertRaises(ValueError):
+            reminders.list_reminders("other")
+
+    def test_api_endpoints_roundtrip(self):
+        created = api_server.reminders.create(
+            {"kind": "job", "title": "API reminder",
+             "remind_at": (datetime.now(timezone.utc)
+                           + timedelta(days=1)).isoformat(timespec="seconds")},
+            self.cfg,
+        )[0]
+        listing = api_server.get_reminders("job")
+        self.assertEqual(1, listing["count"])
+        self.assertEqual(created["id"], listing["reminders"][0]["id"])
+        self.assertFalse(listing["email_configured"])
+        self.assertTrue(reminders.cancel(created["id"]))
 
 
 if __name__ == "__main__":

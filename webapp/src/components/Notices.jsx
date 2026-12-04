@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getProfession, saveProfession, noticeMatchesProfession, PROFESSIONS } from '../lib/profession'
 import { useSaved } from '../hooks/useSaved'
+import { useReminders } from '../hooks/useReminders'
 import ProfessionGate from './ProfessionGate'
+import RemindersList from './RemindersList'
+import RemindButton from './RemindButton'
 import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
@@ -87,6 +90,7 @@ export default function Notices({ feed }) {
   const [view, setView] = useState('notices')
   const [prof, setProf] = useState(() => getProfession())
   const saved = useSaved('notices')
+  const reminders = useReminders('notice')
   const [q, setQ] = useState('')
   const [section, setSection] = useState('all')
   const [docType, setDocType] = useState('all')
@@ -125,6 +129,16 @@ export default function Notices({ feed }) {
   const starredPosts = useMemo(
     () => posts.filter((p) => saved.ids.has(String(p.id))),
     [posts, saved.ids]
+  )
+
+  // Jis notice par abhi pending reminder hai — ⏰ highlighted.
+  const remindedIds = useMemo(
+    () => new Set(
+      reminders.items
+        .filter((r) => r.status === 'pending' || r.status === 'sending')
+        .map((r) => r.item_id)
+    ),
+    [reminders.items]
   )
 
   const filtered = useMemo(() => {
@@ -187,11 +201,20 @@ export default function Notices({ feed }) {
           {p.first_seen && Date.now() - new Date(p.first_seen).getTime() < 86400000 && (
             <span className="job-new" aria-label="New">NEW</span>
           )}
-          <StarButton
-            on={saved.has(p.id)}
-            onToggle={() => saved.toggle(p.id)}
-            label="notice"
-          />
+          <div className="card-actions">
+            <StarButton
+              on={saved.has(p.id)}
+              onToggle={() => saved.toggle(p.id)}
+              label="notice"
+            />
+            <RemindButton
+              kind="notice"
+              item={{ id: p.id, title: p.title, url: primary }}
+              hasPending={remindedIds.has(String(p.id))}
+              busy={reminders.busy}
+              onCreate={reminders.create}
+            />
+          </div>
         </div>
 
         <h3>
@@ -237,11 +260,16 @@ export default function Notices({ feed }) {
 
   const head = (
     <div className="sec-head jobs-head notices-head">
-      <h1>{view === 'saved' ? 'Saved notices' : 'BPPRA tenders & notices'}</h1>
+      <h1>
+        {view === 'saved' ? 'Saved notices'
+          : view === 'reminders' ? 'Notice reminders' : 'BPPRA tenders & notices'}
+      </h1>
       <p>
         {view === 'saved'
           ? 'Sirf Notices panel se ★ ki gayi tenders & notices — doosri panel ki save yahan nahi aayegi.'
-          : 'Direct posting and document URLs from the new BPPRA site — filter before you open.'}
+          : view === 'reminders'
+            ? '⏰ se set kiye gaye reminders — due par Gmail email (ya desktop popup) par yaad aayega.'
+            : 'Direct posting and document URLs from the new BPPRA site — filter before you open.'}
       </p>
     </div>
   )
@@ -266,6 +294,18 @@ export default function Notices({ feed }) {
       >
         ⭐ Saved <span className="sub-tab-count">{starredPosts.length}</span>
       </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={view === 'reminders'}
+        className={`sub-tab${view === 'reminders' ? ' active' : ''}`}
+        onClick={() => { setView('reminders'); setPage(0) }}
+      >
+        ⏰ Reminders{' '}
+        <span className="sub-tab-count">
+          {reminders.items.filter((r) => r.status === 'pending').length}
+        </span>
+      </button>
     </div>
   )
 
@@ -279,6 +319,19 @@ export default function Notices({ feed }) {
             onPick={pickProfession}
             heading="Profession chunein — notices bhi usi ke mutabiq"
           />
+        </div>
+      </section>
+    )
+  }
+
+  // Reminders view: is panel (notice) ke sare reminders.
+  if (view === 'reminders') {
+    return (
+      <section className="jobs notices" id="notices">
+        <div className="wrap">
+          {head}
+          {tabs}
+          <RemindersList reminders={reminders} what="notice" />
         </div>
       </section>
     )

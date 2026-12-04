@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T12:10:28+00:00",
-  "count": 36,
+  "generated_at": "2026-12-04T14:40:29+00:00",
+  "count": 38,
   "sections_ok": [
     "Tenders",
     "EOI",
@@ -27,7 +27,7 @@
       ],
       "id": "9bda86c16cad",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -51,7 +51,7 @@
       ],
       "id": "d35eef827c13",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -75,7 +75,7 @@
       ],
       "id": "ad5ff825502e",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -99,7 +99,7 @@
       ],
       "id": "080b47c57d2f",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -123,7 +123,7 @@
       ],
       "id": "b0ebf6003a18",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -147,7 +147,7 @@
       ],
       "id": "1f2ee7ae1d06",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -171,7 +171,7 @@
       ],
       "id": "08df67e689f6",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -195,7 +195,7 @@
       ],
       "id": "e3cb27516823",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -219,7 +219,7 @@
       ],
       "id": "d34bb96af1f4",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -243,46 +243,12 @@
       ],
       "id": "97340ab3df07",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
       ],
       "url": "https://bpptwo.vdc.services:9446/Reports/PQN/PQNDocumentReport.html?id=91244"
-    },
-    {
-      "section": "PreQualification",
-      "title": "TSE-2627101213943 ANNUAL FRAME WORK AGREEMENT FOR FINCAIL YEAR 2026-27",
-      "ref_no": "TSE-2627101213943",
-      "department": "Local Government Department",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=101779"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/NITDocumentPQN.html?id=101779&Nitflaf=true"
-        },
-        {
-          "type": "Attendance",
-          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCBidAttendance.html?id=101779"
-        },
-        {
-          "type": "Eligibility Report",
-          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCBidEvaluation.html?id=2623"
-        }
-      ],
-      "id": "b0fc186c0222",
-      "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document",
-        "Attendance",
-        "Eligibility Report"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=101779"
     },
     {
       "section": "PreQualification",
@@ -301,7 +267,7 @@
       ],
       "id": "8ed0027aa437",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -329,7 +295,7 @@
       ],
       "id": "a8f9efe1c1fd",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -354,7 +320,7 @@
       ],
       "id": "bee62f6ef857",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -382,7 +348,7 @@
       ],
       "id": "025eaaf667c6",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -411,7 +377,7 @@
       ],
       "id": "10950f0bba11",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -440,7 +406,7 @@
       ],
       "id": "5651dd8d3a0f",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -469,7 +435,7 @@
       ],
       "id": "35a913f06eea",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -494,12 +460,60 @@
       ],
       "id": "1d73aeee3caa",
       "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
       ],
       "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=103003"
+    },
+    {
+      "section": "PreQualification",
+      "title": "TSE-2627121231392 REPAIR AND MAINTANCE OF MACHINERY EQUIPMENTS",
+      "ref_no": "TSE-2627121231392",
+      "department": "Health Department",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=103060"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/NITDocumentPQN.html?id=103060&Nitflaf=true"
+        }
+      ],
+      "id": "26bd491b50f4",
+      "first_seen": "2026-12-04T13:10:26+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=103060"
+    },
+    {
+      "section": "PreQualification",
+      "title": "TSE-2627121231412 REPAIR OF MACHINERY AND EQUIPMENTS",
+      "ref_no": "TSE-2627121231412",
+      "department": "Health Department",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=103060"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/NITDocumentPQN.html?id=103060&Nitflaf=true"
+        }
+      ],
+      "id": "a64f79c588e0",
+      "first_seen": "2026-12-04T14:10:46+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=103060"
     },
     {
       "section": "RFP",
@@ -522,7 +536,7 @@
       ],
       "id": "759d978abc59",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -547,7 +561,7 @@
       ],
       "id": "07e09f2ead78",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -571,7 +585,7 @@
       ],
       "id": "b349a6b8362d",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -595,7 +609,7 @@
       ],
       "id": "3f30fc97c79c",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -619,7 +633,7 @@
       ],
       "id": "725dff08d049",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -643,7 +657,7 @@
       ],
       "id": "1752f82114a8",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -667,7 +681,7 @@
       ],
       "id": "be725d78f668",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -691,7 +705,7 @@
       ],
       "id": "3c9d96f6f098",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -718,8 +732,8 @@
         }
       ],
       "id": "994a28f532eb",
-      "first_seen": "2026-12-04T12:10:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "first_seen": "2026-12-04T14:40:29+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -743,8 +757,8 @@
         }
       ],
       "id": "273b00e49d87",
-      "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "first_seen": "2026-12-04T14:10:46+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -768,7 +782,7 @@
       ],
       "id": "acf13d3b65cd",
       "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -795,14 +809,43 @@
         }
       ],
       "id": "7af47b467731",
-      "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "first_seen": "2026-12-04T14:10:46+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
       "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106759"
+    },
+    {
+      "section": "Tenders",
+      "title": "TSE-2627121231083 CONSTRUCTION OF BT ROAD FROM TARANG BAGHAO TO TAKKHRA HALANI 8 KM AT DISTRICT BARKHAN PSDP No 4405 Z2026.2436 (Large Civil Works more than 25 Million PKR)",
+      "ref_no": "TSE-2627121231083",
+      "department": "Communication Works , Physical Planning & HousingDepartment",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106800"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106800"
+        },
+        {
+          "type": "BOQ Document",
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/6d3555ba-ea46-4531-b12c-5cd68c2ad068.pdf"
+        }
+      ],
+      "id": "88fcf546bd3f",
+      "first_seen": "2026-12-04T14:10:46+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document",
+        "BOQ Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106800"
     },
     {
       "section": "Tenders",
@@ -824,8 +867,8 @@
         }
       ],
       "id": "fc86ee705ca5",
-      "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "first_seen": "2026-12-04T14:10:46+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -849,8 +892,8 @@
         }
       ],
       "id": "ae0b812b66ea",
-      "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "first_seen": "2026-12-04T14:10:46+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -877,8 +920,8 @@
         }
       ],
       "id": "05b843c6e162",
-      "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "first_seen": "2026-12-04T14:10:46+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -906,8 +949,8 @@
         }
       ],
       "id": "d64ae44a9c25",
-      "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "first_seen": "2026-12-04T14:10:46+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -935,8 +978,8 @@
         }
       ],
       "id": "05b6bee68669",
-      "first_seen": "2026-12-04T12:10:28+00:00",
-      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "first_seen": "2026-12-04T14:10:46+00:00",
+      "scraped_at": "2026-12-04T14:40:29+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",

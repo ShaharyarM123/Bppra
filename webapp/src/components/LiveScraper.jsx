@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLiveScraper } from '../hooks/useLiveScraper'
 import { useSaved } from '../hooks/useSaved'
+import { useReminders } from '../hooks/useReminders'
+import RemindButton from './RemindButton'
 import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
@@ -37,6 +39,17 @@ const telHref = (phone) => 'tel:' + phone.replace(/[^\d+]/g, '')
 export default function LiveScraper() {
   const { isRunning, stats, sources, jobs, error, startScraping } = useLiveScraper()
   const saved = useSaved('jobs')
+  const reminders = useReminders('job')
+
+  // Pending reminder wali job par ⏰ highlighted (list Jobs panel ke Reminders tab me).
+  const remindedIds = useMemo(
+    () => new Set(
+      reminders.items
+        .filter((r) => r.status === 'pending' || r.status === 'sending')
+        .map((r) => r.item_id)
+    ),
+    [reminders.items]
+  )
   const [starting, setStarting] = useState(false)
   const [q, setQ] = useState('')
   const [src, setSrc] = useState('all')
@@ -342,7 +355,16 @@ export default function LiveScraper() {
                     {job.category && <span className="job-cat">{job.category}</span>}
                     {job.is_new && <span className="job-new" aria-label="New">NEW</span>}
                   </div>
-                  <StarButton on={saved.has(job.id)} onToggle={() => saved.toggle(job.id)} />
+                  <div className="card-actions">
+                    <StarButton on={saved.has(job.id)} onToggle={() => saved.toggle(job.id)} />
+                    <RemindButton
+                      kind="job"
+                      item={{ id: job.id, title: job.title, url: job.url }}
+                      hasPending={remindedIds.has(String(job.id))}
+                      busy={reminders.busy}
+                      onCreate={reminders.create}
+                    />
+                  </div>
                 </div>
 
                 <h3>

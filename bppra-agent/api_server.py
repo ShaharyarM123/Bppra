@@ -4,13 +4,16 @@ import json
 import os
 import sqlite3
 import sys
+import threading
+import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
+import reminders
 import storage
 from main import load_config
-from notify import web_push
+from notify import emailer, web_push
 from live_scraper import live_engine
 import queue
 from scraper.notices import fetch_notices, load_notices
@@ -125,6 +128,27 @@ def push_public_key():
     return web_push.public_key() if (config.get("web_push") or {}).get("enabled") else None
 
 
+def get_reminders(kind=None):
+    items = reminders.list_reminders(kind)
+    cfg = emailer.smtp_config(load_config())
+    return {"reminders": items, "count": len(items),
+            "email_configured": emailer.configured(cfg),
+            "email_to": cfg["to"] if emailer.configured(cfg) else ""}
+
+
+def _reminder_worker():
+    """Har 30s me due reminders deliver karo (email ya desktop popup)."""
+    while True:
+        time.sleep(30)
+        try:
+            fired = reminders.fire_due(load_config())
+            for rid, delivery in fired:
+                print(f"[reminders] #{rid} {delivery['channel']}: "
+                      f"{delivery['message']}")
+        except Exception as error:  # noqa: BLE001 - worker kabhi na mare
+            print(f"[reminders] worker fail: {error}")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
@@ -208,7 +232,7 @@ class Handler(BaseHTTPRequestHandler):
         push = path.startswith("/push/")
         try:
             if path == "/":
-                self._send(200, {"name": "HireLoom API", "endpoints": ["/jobs", "/jobs/after", "/notices", "/status", "/notifications", "/scrape/status", "/scrape/stream"]})
+                self._send(200, {"name": "HireLoom API", "endpoints": ["/jobs", "/jobs/after", "/notices", "/reminders", "/status", "/notifications", "/scrape/status", "/scrape/stream"]})
             elif path == "/jobs":
                 jobs = get_jobs(query.get("limit", [100])[0])
                 self._send(200, {"jobs": jobs, "count": len(jobs)})
@@ -224,6 +248,8 @@ class Handler(BaseHTTPRequestHandler):
                                                   read_through=query.get("read_through", [0])[0]))
             elif path == "/notices":
                 self._send(200, get_notices(query.get("limit", [500])[0]))
+            elif path == "/reminders":
+                self._send(200, get_reminders(query.get("kind", [None])[0]))
             elif path == "/status":
                 self._send(200, get_status())
             elif path == "/scrape/status":
@@ -254,6 +280,34 @@ class Handler(BaseHTTPRequestHandler):
                                  "generated_at": result["generated_at"]})
             except Exception as error:  # noqa: BLE001
                 self._send(503, {"ok": False, "error": str(error)})
+            return
+        if path in ("/reminders", "/reminders/cancel"):
+            try:
+                length = int(self.headers.get("Content-Length", 0))
+                if not (0 < length <= 4096) or self.headers.get_content_type() != "application/json":
+                    self._send(400, {"error": "Expected a JSON object"})
+                    return
+                payload = json.loads(self.rfile.read(length))
+                if not isinstance(payload, dict):
+                    raise ValueError("Expected a JSON object")
+                config = load_config()
+                if path == "/reminders":
+                    reminder, delivery = reminders.create(payload, config)
+                    self._send(200, {"ok": True, "reminder": reminder,
+                                     "delivery": delivery})
+                else:
+                    rid = payload.get("id")
+                    if not isinstance(rid, int):
+                        raise ValueError("id (integer) required")
+                    if reminders.cancel(rid):
+                        self._send(200, {"ok": True})
+                    else:
+                        self._send(409, {"ok": False,
+                                         "error": "pending reminder nahi mila"})
+            except ValueError as error:
+                self._send(400, {"error": str(error)})
+            except (OSError, sqlite3.Error):
+                self._send(503, {"error": "Service temporarily unavailable"})
             return
         if path not in ("/push/subscribe", "/push/unsubscribe"):
             self._send(404, {"error": "not found"})
@@ -305,6 +359,8 @@ def main():
     storage.initialize()
     print(f"HireLoom API -> http://localhost:{PORT}/jobs")
     print(f"Database    -> {storage.DB_PATH}")
+    threading.Thread(target=_reminder_worker, daemon=True,
+                     name="reminder-worker").start()
     server = HireLoomServer((HOST, PORT), Handler)
     try:
         server.serve_forever()

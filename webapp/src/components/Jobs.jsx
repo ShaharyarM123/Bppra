@@ -2,8 +2,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SOFTWARE_LABEL, isSoftwareJob } from '../lib/software'
 import { getProfession, saveProfession } from '../lib/profession'
 import { useSaved } from '../hooks/useSaved'
+import { useReminders } from '../hooks/useReminders'
 import ProfessionGate from './ProfessionGate'
 import SavedJobs from './SavedJobs'
+import RemindersList from './RemindersList'
+import RemindButton from './RemindButton'
 import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
@@ -39,6 +42,7 @@ export default function Jobs({ api, notify }) {
   const [profSet, setProfSet] = useState(() => getProfession() !== null)
   const [view, setView] = useState('all')
   const saved = useSaved('jobs')
+  const reminders = useReminders('job')
   const [mobile, setMobile] = useState(() => window.matchMedia(MOBILE_WIDTH).matches)
   const [anchor, setAnchor] = useState(linkedJob)
   const scrollTarget = useRef(anchor)
@@ -114,6 +118,16 @@ export default function Jobs({ api, notify }) {
     [jobs, saved.ids]
   )
 
+  // Jis job par abhi pending reminder hai — us par ⏰ highlighted dikhega.
+  const remindedIds = useMemo(
+    () => new Set(
+      reminders.items
+        .filter((r) => r.status === 'pending' || r.status === 'sending')
+        .map((r) => r.item_id)
+    ),
+    [reminders.items]
+  )
+
   const page = mobile ? Math.floor(Math.max(0, filtered.findIndex((job) => job.id === anchor)) / PAGE_SIZE) : 0
   const start = page * PAGE_SIZE
   const visibleJobs = mobile ? filtered.slice(start, start + PAGE_SIZE) : filtered
@@ -153,7 +167,8 @@ export default function Jobs({ api, notify }) {
       <h1>Government jobs</h1>
       <p className="jobs-switch">
         Category filter me apna profession chunein (Software / IT bhi) — sirf
-        wohi jobs dikhengi. ☆ star se save karein, <b>Saved</b> tab me milengi.
+        wohi jobs dikhengi. ☆ star se save karein, <b>Saved</b> tab me milengi,
+        ⏰ se reminder (email) set karein — <b>Reminders</b> tab me dekhein.
       </p>
     </div>
   )
@@ -177,6 +192,18 @@ export default function Jobs({ api, notify }) {
         onClick={() => { setView('saved'); setAnchor('') }}
       >
         ⭐ Saved <span className="sub-tab-count">{starredJobs.length}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={view === 'reminders'}
+        className={`sub-tab${view === 'reminders' ? ' active' : ''}`}
+        onClick={() => { setView('reminders'); setAnchor('') }}
+      >
+        ⏰ Reminders{' '}
+        <span className="sub-tab-count">
+          {reminders.items.filter((r) => r.status === 'pending').length}
+        </span>
       </button>
     </div>
   )
@@ -207,6 +234,19 @@ export default function Jobs({ api, notify }) {
           ) : (
             <SavedJobs jobs={starredJobs} newIds={newIds} saved={saved} />
           )}
+        </div>
+      </section>
+    )
+  }
+
+  // Reminders view: is panel (job) ke sare reminders — pending, sent, failed.
+  if (view === 'reminders') {
+    return (
+      <section className="jobs" id="jobs">
+        <div className="wrap">
+          {head}
+          {tabs}
+          <RemindersList reminders={reminders} what="job" />
         </div>
       </section>
     )
@@ -357,7 +397,16 @@ export default function Jobs({ api, notify }) {
                       NEW
                     </span>
                   )}
-                  <StarButton on={saved.has(j.id)} onToggle={() => saved.toggle(j.id)} />
+                  <div className="card-actions">
+                    <StarButton on={saved.has(j.id)} onToggle={() => saved.toggle(j.id)} />
+                    <RemindButton
+                      kind="job"
+                      item={{ id: j.id, title: j.title, url: j.url }}
+                      hasPending={remindedIds.has(String(j.id))}
+                      busy={reminders.busy}
+                      onCreate={reminders.create}
+                    />
+                  </div>
                 </div>
                 <h3>
                   {j.url ? (

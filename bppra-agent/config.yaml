@@ -152,6 +152,16 @@ notifications:
   web_push:
     enabled: true       # Visitor opt-in. VAPID key setup: see README.md.
 
+  email:                # Gmail SMTP - reminders seedha email par (free, roz 500)
+    enabled: true
+    host: "smtp.gmail.com"
+    port: 587
+    username: ""        # apna Gmail address, e.g. you@gmail.com
+    to: ""              # jahan reminder chahiye (default = username)
+    # Password YAML ME MAT likhein! bppra-agent/.env file me rakhein:
+    #   HIRELOOM_SMTP_PASSWORD=xxxxxxxxxxxxxxxx
+    # (.env gitignored hai). Gmail App Password: myaccount.google.com/apppasswords
+
   # Maximum individual alerts per run. Above this, send one summary.
   max_per_run: 8
 
