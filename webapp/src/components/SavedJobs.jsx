@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { sourceImage } from '../lib/sourceImage'
+import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
 const PAGE_SIZE = 12
@@ -41,10 +42,9 @@ const deadlineState = (job) => {
   return 'upcoming'
 }
 
-// Saved jobs = everything the agent has already scraped into the local DB.
-// Unlike the Live Scraping console, this list is never cleared by a new run.
-export default function SavedJobs({ api }) {
-  const { jobs, status, error, loading, newIds, refreshing, refreshMessage, refresh } = api
+// Jobs panel ka "Saved" view — sirf us panel se ★ ki gayi jobs.
+// Dropdown filters taake lambi scroll na karni pade.
+export default function SavedJobs({ jobs, newIds = new Set(), saved }) {
   const [q, setQ] = useState('')
   const [src, setSrc] = useState('all')
   const [cat, setCat] = useState('all')
@@ -124,102 +124,77 @@ export default function SavedJobs({ api }) {
     setPage(0)
   }
 
+  if (jobs.length === 0) {
+    return (
+      <div className="saved-jobs">
+        <div className="feed-empty">
+          <b>Abhi koi job save nahi hui.</b>
+          <p>
+            Jobs list me card ke upar <b>☆</b> dabayein — wahi job yahan
+            <b> Saved</b> me aa jayegi.
+          </p>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="saved-jobs">
-      <div className="feed-bar" role="status" aria-live="polite">
-        <span className={`feed-dot ${error ? 'off' : 'on'}`} aria-hidden="true" />
-        <span className="feed-state">
-          {error
-            ? "Can't reach the jobs feed"
-            : loading
-              ? 'Loading saved jobs…'
-              : `Saved · ${jobs.length} jobs in local DB`}
+      <p className="saved-note">
+        ⭐ <b>{jobs.length}</b> {jobs.length === 1 ? 'job' : 'jobs'} save ki gayi —
+        sirf is panel ke star ki hui. Dropdown se filter karein, scroll ki zaroorat nahi.
+      </p>
+
+      <div className="filter-bar" role="search">
+        <input
+          className="f-search"
+          type="search"
+          placeholder="Search title, contact, email…"
+          value={q}
+          onChange={resetPage(setQ)}
+          aria-label="Search saved jobs"
+        />
+        <select className="f-select" value={src} onChange={resetPage(setSrc)}
+          aria-label="Filter saved jobs by source">
+          <option value="all">All sources</option>
+          {sources.map((name) => <option key={name} value={name}>{name}</option>)}
+        </select>
+        <select className="f-select" value={cat} onChange={resetPage(setCat)}
+          aria-label="Filter saved jobs by category">
+          <option value="all">All categories</option>
+          {categories.map((name) => <option key={name} value={name}>{name}</option>)}
+        </select>
+        <select className="f-select" value={deadline} onChange={resetPage(setDeadline)}
+          aria-label="Filter saved jobs by deadline">
+          <option value="all">Any deadline</option>
+          <option value="active">Active only</option>
+          <option value="soon">Due in 7 days</option>
+          <option value="upcoming">Due later</option>
+          <option value="expired">Expired</option>
+          <option value="none">No deadline</option>
+        </select>
+        <select className="f-select" value={dateWindow} onChange={resetPage(setDateWindow)}
+          aria-label="Filter saved jobs by first seen">
+          <option value="all">Any date seen</option>
+          <option value="7">Seen last 7 days</option>
+          <option value="30">Seen last 30 days</option>
+          <option value="90">Seen last 90 days</option>
+        </select>
+        <select className="f-select" value={sort} onChange={resetPage(setSort)}
+          aria-label="Sort saved jobs">
+          <option value="new">Newest first</option>
+          <option value="deadline">Deadline soonest</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <span className="f-count" aria-live="polite">
+          {visible.length} of {jobs.length}
         </span>
-        {status?.last_run && (
-          <span className="feed-run">
-            Last run {timeAgo(status.last_run.ran_at)} · {status.last_run.sources_ok.length} sources ok
-          </span>
-        )}
-        <button className="feed-refresh" onClick={refresh} disabled={refreshing}>
-          {refreshing ? 'Refreshing…' : '↻ Refresh'}
-        </button>
-        {refreshMessage && <span className="feed-feedback">{refreshMessage}</span>}
+        {hasFilters && <button className="f-clear" onClick={clearFilters}>✕ Clear</button>}
       </div>
 
-      {jobs.length > 0 && (
-        <div className="filter-bar" role="search">
-          <input
-            className="f-search"
-            type="search"
-            placeholder="Search title, contact, email…"
-            value={q}
-            onChange={resetPage(setQ)}
-            aria-label="Search saved jobs"
-          />
-          <select className="f-select" value={src} onChange={resetPage(setSrc)}
-            aria-label="Filter saved jobs by source">
-            <option value="all">All sources</option>
-            {sources.map((name) => <option key={name} value={name}>{name}</option>)}
-          </select>
-          <select className="f-select" value={cat} onChange={resetPage(setCat)}
-            aria-label="Filter saved jobs by category">
-            <option value="all">All categories</option>
-            {categories.map((name) => <option key={name} value={name}>{name}</option>)}
-          </select>
-          <select className="f-select" value={deadline} onChange={resetPage(setDeadline)}
-            aria-label="Filter saved jobs by deadline">
-            <option value="all">Any deadline</option>
-            <option value="active">Active only</option>
-            <option value="soon">Due in 7 days</option>
-            <option value="upcoming">Due later</option>
-            <option value="expired">Expired</option>
-            <option value="none">No deadline</option>
-          </select>
-          <select className="f-select" value={dateWindow} onChange={resetPage(setDateWindow)}
-            aria-label="Filter saved jobs by first seen">
-            <option value="all">Any date seen</option>
-            <option value="7">Seen last 7 days</option>
-            <option value="30">Seen last 30 days</option>
-            <option value="90">Seen last 90 days</option>
-          </select>
-          <select className="f-select" value={sort} onChange={resetPage(setSort)}
-            aria-label="Sort saved jobs">
-            <option value="new">Newest first</option>
-            <option value="deadline">Deadline soonest</option>
-            <option value="title">Title A–Z</option>
-          </select>
-          <span className="f-count" aria-live="polite">
-            {visible.length} of {jobs.length}
-          </span>
-          {hasFilters && <button className="f-clear" onClick={clearFilters}>✕ Clear</button>}
-        </div>
-      )}
-
-      {loading && (
-        <div className="grid jobs-grid" aria-hidden="true">
-          {[0, 1, 2].map((i) => <div className="card job-skeleton" key={i} />)}
-        </div>
-      )}
-
-      {!loading && jobs.length === 0 && (
+      {filtered.length === 0 && (
         <div className="feed-empty">
-          {error ? (
-            <>
-              <b>Can't reach the agent.</b>
-              <p><code>python api_server.py</code> chalayen — feed apne aap reload ho jayega.</p>
-            </>
-          ) : (
-            <>
-              <b>Abhi koi job save nahi hui.</b>
-              <p>Agent ka pehla run karein: <code>python main.py</code></p>
-            </>
-          )}
-        </div>
-      )}
-
-      {!loading && jobs.length > 0 && visible.length === 0 && (
-        <div className="feed-empty">
-          <b>Koi job filters se match nahi hui.</b>
+          <b>Koi saved job filters se match nahi hui.</b>
           <p>
             Dropdown badlein —{' '}
             <button className="link-btn" onClick={clearFilters}>sab saved jobs dikhayein</button>
@@ -227,7 +202,7 @@ export default function SavedJobs({ api }) {
         </div>
       )}
 
-      {!loading && pageItems.length > 0 && (
+      {pageItems.length > 0 && (
         <div className="grid jobs-grid">
           {pageItems.map((job) => (
             <article
@@ -242,6 +217,9 @@ export default function SavedJobs({ api }) {
                   {job.category && <span className="job-cat">{job.category}</span>}
                   {newIds.has(job.id) && <span className="job-new" aria-label="New">NEW</span>}
                 </div>
+                {saved && (
+                  <StarButton on={saved.has(job.id)} onToggle={() => saved.toggle(job.id)} />
+                )}
               </div>
 
               <h3>

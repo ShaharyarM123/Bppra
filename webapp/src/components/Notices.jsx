@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import SavedJobs from './SavedJobs'
+import { getProfession, saveProfession, noticeMatchesProfession, PROFESSIONS } from '../lib/profession'
+import { useSaved } from '../hooks/useSaved'
+import ProfessionGate from './ProfessionGate'
+import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
 const PAGE_SIZE = 12
@@ -79,9 +82,11 @@ const sectionGuide = (section) => SECTION_GUIDE[section] || {
   detail: 'Official BPPRA notice.',
 }
 
-export default function Notices({ feed, jobsApi }) {
+export default function Notices({ feed }) {
   const { posts, meta, error, loading, refreshing, refreshMessage, refresh } = feed
   const [view, setView] = useState('notices')
+  const [prof, setProf] = useState(() => getProfession())
+  const saved = useSaved('notices')
   const [q, setQ] = useState('')
   const [section, setSection] = useState('all')
   const [docType, setDocType] = useState('all')
@@ -110,10 +115,23 @@ export default function Notices({ feed, jobsApi }) {
     return [...found].sort()
   }, [posts])
 
+  // Profession ke mutabiq notices ka total
+  const profCount = useMemo(
+    () => posts.filter((p) => noticeMatchesProfession(p, prof)).length,
+    [posts, prof]
+  )
+
+  // Sirf is panel se ★ ki gayi notices (profession se independent)
+  const starredPosts = useMemo(
+    () => posts.filter((p) => saved.ids.has(String(p.id))),
+    [posts, saved.ids]
+  )
+
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase()
     const cutoff = dateWindow === 'all' ? 0 : Date.now() - Number(dateWindow) * 86400000
     return posts.filter((p) => {
+      if (!noticeMatchesProfession(p, prof)) return false
       if (section !== 'all' && p.section !== section) return false
       if (docType !== 'all' && !(p.types || []).includes(docType)) return false
       if (cutoff) {
@@ -124,69 +142,188 @@ export default function Notices({ feed, jobsApi }) {
       return [p.title, p.ref_no, p.department, p.section, ...(p.types || []),
         ...(p.links || []).map((l) => l.url)].join(' ').toLowerCase().includes(term)
     })
-  }, [posts, q, section, docType, dateWindow])
+  }, [posts, q, section, docType, dateWindow, prof])
 
   const start = mobile ? page * PAGE_SIZE : 0
   const visible = mobile ? filtered.slice(start, start + PAGE_SIZE) : filtered
-  const hasFilters = Boolean(q) || section !== 'all' || docType !== 'all' || dateWindow !== 'all'
+  const hasFilters = Boolean(q) || section !== 'all' || docType !== 'all'
+    || dateWindow !== 'all' || (prof !== null && prof !== 'all')
+
+  const pickProfession = (value) => {
+    saveProfession(value)
+    setProf(value)
+    setPage(0)
+    setView('notices')
+  }
 
   const clearFilters = () => {
     setQ('')
     setSection('all')
     setDocType('all')
     setDateWindow('all')
+    saveProfession('all')
+    setProf('all')
     setPage(0)
   }
 
   const withFilter = (fn) => (event) => { setPage(0); fn(event.target.value) }
 
+  // Notice card — dono views (list aur Saved) isi ko use karte hain.
+  const renderNotice = (p) => {
+    const allLinks = p.links || []
+    const shownLinks = docType === 'all'
+      ? allLinks
+      : allLinks.filter((link) => link.type === docType)
+    const primary = shownLinks[0]?.url || p.url
+    const sectionInfo = sectionGuide(p.section)
+
+    return (
+      <article key={p.id} id={`notice-${p.id}`} className="card job notice">
+        <div className="job-top">
+          <span className="job-src" title={`${sectionInfo.what} — ${sectionInfo.detail}`}>
+            {p.section}
+          </span>
+          {p.ref_no && <span className="notice-ref">{p.ref_no}</span>}
+          {p.first_seen && Date.now() - new Date(p.first_seen).getTime() < 86400000 && (
+            <span className="job-new" aria-label="New">NEW</span>
+          )}
+          <StarButton
+            on={saved.has(p.id)}
+            onToggle={() => saved.toggle(p.id)}
+            label="notice"
+          />
+        </div>
+
+        <h3>
+          {primary ? (
+            <a href={primary} target="_blank" rel="noreferrer noopener">{p.title}</a>
+          ) : p.title}
+        </h3>
+
+        <div className="job-meta notice-meta">
+          {p.department && <span>{p.department}</span>}
+          {p.first_seen && <span>First seen {fmtSeen(p.first_seen)}</span>}
+        </div>
+
+        <div className="notice-links" aria-label="Direct document links">
+          {shownLinks.map((link, i) => {
+            const guide = typeGuide(link.type)
+            return (
+              <div className="notice-link" key={`${link.url}-${i}`}>
+                {guide.image && (
+                  <img src={guide.image} alt="" loading="lazy" />
+                )}
+                <div className="notice-link-body">
+                  <a href={link.url} target="_blank" rel="noreferrer noopener">
+                    {link.type} ↗
+                  </a>
+                  <span className="notice-what">{guide.what}</span>
+                  <span className="notice-detail">{guide.detail}</span>
+                  <span className="notice-url">{link.url}</span>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+
+        {primary && (
+          <a className="job-apply" href={primary} target="_blank" rel="noreferrer noopener">
+            View posting ↗
+          </a>
+        )}
+      </article>
+    )
+  }
+
   const head = (
     <div className="sec-head jobs-head notices-head">
-      <h1>{view === 'saved' ? 'Saved jobs' : 'BPPRA tenders & notices'}</h1>
+      <h1>{view === 'saved' ? 'Saved notices' : 'BPPRA tenders & notices'}</h1>
       <p>
         {view === 'saved'
-          ? 'Pehle se scrape ki hui har job yahan mehfooz rehti hai — naya run inhe mitata nahi. Dropdown se filter karein, scroll ki zaroorat nahi.'
+          ? 'Sirf Notices panel se ★ ki gayi tenders & notices — doosri panel ki save yahan nahi aayegi.'
           : 'Direct posting and document URLs from the new BPPRA site — filter before you open.'}
       </p>
     </div>
   )
 
   const tabs = (
-    <div className="sub-tabs" role="tablist" aria-label="Notices and saved jobs">
+    <div className="sub-tabs" role="tablist" aria-label="Notices and saved notices">
       <button
         type="button"
         role="tab"
         aria-selected={view === 'notices'}
         className={`sub-tab${view === 'notices' ? ' active' : ''}`}
-        onClick={() => setView('notices')}
+        onClick={() => { setView('notices'); setPage(0) }}
       >
-        📑 Notices <span className="sub-tab-count">{posts.length}</span>
+        📑 Notices <span className="sub-tab-count">{profCount}</span>
       </button>
       <button
         type="button"
         role="tab"
         aria-selected={view === 'saved'}
         className={`sub-tab${view === 'saved' ? ' active' : ''}`}
-        onClick={() => setView('saved')}
+        onClick={() => { setView('saved'); setPage(0) }}
       >
-        💾 Saved jobs <span className="sub-tab-count">{jobsApi?.jobs?.length ?? 0}</span>
+        ⭐ Saved <span className="sub-tab-count">{starredPosts.length}</span>
       </button>
     </div>
   )
 
-  // Saved jobs never depend on the notices feed, so they render on their own.
+  // Pehli baar: notices dikhane se pehle profession set karna hoga.
+  if (prof === null) {
+    return (
+      <section className="jobs notices" id="notices">
+        <div className="wrap">
+          {head}
+          <ProfessionGate
+            onPick={pickProfession}
+            heading="Profession chunein — notices bhi usi ke mutabiq"
+          />
+        </div>
+      </section>
+    )
+  }
+
+  // Saved view: sirf is panel se ★ ki gayi notices.
   if (view === 'saved') {
+    const savedStart = mobile ? page * PAGE_SIZE : 0
+    const savedVisible = mobile
+      ? starredPosts.slice(savedStart, savedStart + PAGE_SIZE)
+      : starredPosts
     return (
       <section className="jobs notices" id="notices">
         <div className="wrap">
           {head}
           {tabs}
-          {jobsApi ? (
-            <SavedJobs api={jobsApi} />
-          ) : (
+          {loading && (
+            <div className="grid jobs-grid" aria-hidden="true">
+              {[0, 1, 2].map((i) => <div className="card job-skeleton" key={i} />)}
+            </div>
+          )}
+          {!loading && starredPosts.length === 0 && (
             <div className="feed-empty">
-              <b>Saved jobs feed unavailable.</b>
-              <p><code>python api_server.py</code> chalayen — list apne aap load ho jayegi.</p>
+              <b>Abhi koi notice save nahi.</b>
+              <p>
+                Notices list me card ke upar <b>☆</b> dabayein — wahi notice yahan
+                <b> Saved</b> me aa jayegi.
+              </p>
+            </div>
+          )}
+          {!loading && starredPosts.length > 0 && (
+            <div className="grid jobs-grid">
+              {savedVisible.map((p) => renderNotice(p))}
+            </div>
+          )}
+          {mobile && starredPosts.length > PAGE_SIZE && (
+            <div className="job-pages" role="group" aria-label="Saved notice pages">
+              <button className="feed-refresh" disabled={page === 0}
+                onClick={() => setPage(page - 1)}>Previous</button>
+              <span aria-live="polite">
+                {savedStart + 1}–{savedStart + savedVisible.length} of {starredPosts.length}
+              </span>
+              <button className="feed-refresh"
+                disabled={savedStart + PAGE_SIZE >= starredPosts.length}
+                onClick={() => setPage(page + 1)}>Next</button>
             </div>
           )}
         </div>
@@ -246,6 +383,17 @@ export default function Notices({ feed, jobsApi }) {
               onChange={withFilter(setQ)}
               aria-label="Search notices"
             />
+            <select
+              className="f-select"
+              value={prof ?? 'all'}
+              onChange={(e) => pickProfession(e.target.value)}
+              aria-label="Filter by profession"
+            >
+              <option value="all">All jobs</option>
+              {PROFESSIONS.map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </select>
             <select className="f-select" value={section} onChange={withFilter(setSection)}
               aria-label="Filter by section">
               <option value="all">All sections</option>
@@ -327,66 +475,7 @@ export default function Notices({ feed, jobsApi }) {
 
         {!loading && visible.length > 0 && (
           <div className="grid jobs-grid">
-            {visible.map((p) => {
-              const allLinks = p.links || []
-              const shownLinks = docType === 'all'
-                ? allLinks
-                : allLinks.filter((link) => link.type === docType)
-              const primary = shownLinks[0]?.url || p.url
-              const sectionInfo = sectionGuide(p.section)
-
-              return (
-                <article key={p.id} id={`notice-${p.id}`} className="card job notice">
-                  <div className="job-top">
-                    <span className="job-src" title={`${sectionInfo.what} — ${sectionInfo.detail}`}>
-                      {p.section}
-                    </span>
-                    {p.ref_no && <span className="notice-ref">{p.ref_no}</span>}
-                    {p.first_seen && Date.now() - new Date(p.first_seen).getTime() < 86400000 && (
-                      <span className="job-new" aria-label="New">NEW</span>
-                    )}
-                  </div>
-
-                  <h3>
-                    {primary ? (
-                      <a href={primary} target="_blank" rel="noreferrer noopener">{p.title}</a>
-                    ) : p.title}
-                  </h3>
-
-                  <div className="job-meta notice-meta">
-                    {p.department && <span>{p.department}</span>}
-                    {p.first_seen && <span>First seen {fmtSeen(p.first_seen)}</span>}
-                  </div>
-
-                  <div className="notice-links" aria-label="Direct document links">
-                    {shownLinks.map((link, i) => {
-                      const guide = typeGuide(link.type)
-                      return (
-                        <div className="notice-link" key={`${link.url}-${i}`}>
-                          {guide.image && (
-                            <img src={guide.image} alt="" loading="lazy" />
-                          )}
-                          <div className="notice-link-body">
-                            <a href={link.url} target="_blank" rel="noreferrer noopener">
-                              {link.type} ↗
-                            </a>
-                            <span className="notice-what">{guide.what}</span>
-                            <span className="notice-detail">{guide.detail}</span>
-                            <span className="notice-url">{link.url}</span>
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-
-                  {primary && (
-                    <a className="job-apply" href={primary} target="_blank" rel="noreferrer noopener">
-                      View posting ↗
-                    </a>
-                  )}
-                </article>
-              )
-            })}
+            {visible.map((p) => renderNotice(p))}
           </div>
         )}
 

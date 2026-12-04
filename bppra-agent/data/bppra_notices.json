@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T18:10:29+00:00",
-  "count": 37,
+  "generated_at": "2026-12-04T12:10:28+00:00",
+  "count": 36,
   "sections_ok": [
     "Tenders",
     "EOI",
@@ -27,7 +27,7 @@
       ],
       "id": "9bda86c16cad",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -51,7 +51,7 @@
       ],
       "id": "d35eef827c13",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -75,7 +75,7 @@
       ],
       "id": "ad5ff825502e",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -99,7 +99,7 @@
       ],
       "id": "080b47c57d2f",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -123,7 +123,7 @@
       ],
       "id": "b0ebf6003a18",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -147,7 +147,7 @@
       ],
       "id": "1f2ee7ae1d06",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -171,7 +171,7 @@
       ],
       "id": "08df67e689f6",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -195,7 +195,7 @@
       ],
       "id": "e3cb27516823",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -219,7 +219,7 @@
       ],
       "id": "d34bb96af1f4",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -243,46 +243,12 @@
       ],
       "id": "97340ab3df07",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
       ],
       "url": "https://bpptwo.vdc.services:9446/Reports/PQN/PQNDocumentReport.html?id=91244"
-    },
-    {
-      "section": "PreQualification",
-      "title": "TSE-2627101213182 HIRING OF CONSULTING FIRMS ON ‘FRAMEWORK AGREEMENT’ BASIS WITHOUT RATES",
-      "ref_no": "TSE-2627101213182",
-      "department": "Planning & Development Department",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=101741"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/NITDocumentPQN.html?id=101741&Nitflaf=true"
-        },
-        {
-          "type": "Attendance",
-          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCBidAttendance.html?id=101741"
-        },
-        {
-          "type": "Eligibility Report",
-          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCBidEvaluation.html?id=2621"
-        }
-      ],
-      "id": "015c2e8c2477",
-      "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document",
-        "Attendance",
-        "Eligibility Report"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=101741"
     },
     {
       "section": "PreQualification",
@@ -297,14 +263,24 @@
         {
           "type": "NIT Document",
           "url": "https://bpptwo.vdc.services:9446/Reports/PQN/NITDocumentPQN.html?id=101779&Nitflaf=true"
+        },
+        {
+          "type": "Attendance",
+          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCBidAttendance.html?id=101779"
+        },
+        {
+          "type": "Eligibility Report",
+          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCBidEvaluation.html?id=2623"
         }
       ],
       "id": "b0fc186c0222",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
-        "NIT Document"
+        "NIT Document",
+        "Attendance",
+        "Eligibility Report"
       ],
       "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=101779"
     },
@@ -325,7 +301,7 @@
       ],
       "id": "8ed0027aa437",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -353,7 +329,7 @@
       ],
       "id": "a8f9efe1c1fd",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -378,7 +354,7 @@
       ],
       "id": "bee62f6ef857",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -406,7 +382,7 @@
       ],
       "id": "025eaaf667c6",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -435,7 +411,7 @@
       ],
       "id": "10950f0bba11",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -464,7 +440,7 @@
       ],
       "id": "5651dd8d3a0f",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -493,13 +469,37 @@
       ],
       "id": "35a913f06eea",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "Attendance"
       ],
       "url": "https://bpptwo.vdc.services:9446/Reports/PQN/PQNDocumentReport.html?id=102283"
+    },
+    {
+      "section": "PreQualification",
+      "title": "TSE-2627121230321 ANNUAL FRAMEWORK AGREEMENT WITHOUT RATES FOR PROCUREMENT OF RELIEF ITEMS (FOOD)",
+      "ref_no": "TSE-2627121230321",
+      "department": "Provincial Disaster Management Authority(PDMA)",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=103003"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/PQN/NITDocumentPQN.html?id=103003&Nitflaf=true"
+        }
+      ],
+      "id": "1d73aeee3caa",
+      "first_seen": "2026-12-04T10:40:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/PQN/ANRPCDocumentReport.html?id=103003"
     },
     {
       "section": "RFP",
@@ -522,7 +522,7 @@
       ],
       "id": "759d978abc59",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -547,7 +547,7 @@
       ],
       "id": "07e09f2ead78",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -571,7 +571,7 @@
       ],
       "id": "b349a6b8362d",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -595,7 +595,7 @@
       ],
       "id": "3f30fc97c79c",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -619,7 +619,7 @@
       ],
       "id": "725dff08d049",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -643,7 +643,7 @@
       ],
       "id": "1752f82114a8",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -667,7 +667,7 @@
       ],
       "id": "be725d78f668",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -691,7 +691,7 @@
       ],
       "id": "3c9d96f6f098",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -700,278 +700,249 @@
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627121230311 Repair of Office Building",
-      "ref_no": "TSE-2627121230311",
-      "department": "Health Department",
+      "title": "TSE-2627111227683 WSS 1) D/D OF BORE WITH CONSTT: OF W.TANK WSS KILLI ABDUL QADIR JANGLE 2)D/D OF BORE WSS KILLI SAADULLAH TAGAZAI 3)D/D OF BORE WSS KILLI ALAM ZAIB JANGLE 4) D/D OF BORE WSS KILLI ALI DOST SIA TAGAZAI 5) D/D OF BORE WITH CONSTT: OF W.TANK WSS KILLI MUHAMMAD YOUSUF S/O ABDUL GHANI NAROO 6)D/D OF BORE WITH W.TANK WSS KILLI BANGULZAI FIDA AHMED 7) D/D OF BORE FOR WSS SHAWANI. (UNDR PSDP-NO-4424Z2026.2632 FOR THE YEAR 2026-27 ( PACKAGE -1) (Small Civil Works upto 25 Million PKR)",
+      "ref_no": "TSE-2627111227683",
+      "department": "Public Health Engineering",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106736"
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106494"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106736"
-        }
-      ],
-      "id": "0310ba793a5c",
-      "first_seen": "2026-12-02T17:40:25+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106736"
-    },
-    {
-      "section": "Tenders",
-      "title": "TSE-2627121230393 OTHERS, ADDITIONAL WORKS, OFFICE BUILDING (Small Civil Works upto 25 Million PKR)",
-      "ref_no": "TSE-2627121230393",
-      "department": "Urban Planning And Development Department",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106737"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106737"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106494"
         },
         {
           "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/0827c529-f802-4c65-84e5-5e672632db52.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/eb11fece-3805-45dd-add9-3f621c7d2e34.pdf"
         }
       ],
-      "id": "aa1c1ab37ef5",
-      "first_seen": "2026-12-02T17:40:25+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "id": "994a28f532eb",
+      "first_seen": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106737"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106494"
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627121230423 CONSTRUCTION OF CATHOLIC GRAVEYARD GATE LYING TUFF TILE B/WALL PULL & ROAD. DSTRICT PISHIN PSDP NO 3603 Z2025 .0220 (Small Civil Works upto 25 Million PKR)",
-      "ref_no": "TSE-2627121230423",
-      "department": "Urban Planning And Development Department",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106738"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106738"
-        },
-        {
-          "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/e6198b9c-404b-4573-9723-af37e0434c64.pdf"
-        }
-      ],
-      "id": "6cbc9676945b",
-      "first_seen": "2026-12-02T17:40:25+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document",
-        "BOQ Document"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106738"
-    },
-    {
-      "section": "Tenders",
-      "title": "TSE-2627121230431 Procurement of Furniture & Fixtures",
-      "ref_no": "TSE-2627121230431",
+      "title": "TSE-2627111228932 Services for Upgradation and Development of New Modules for PMTS",
+      "ref_no": "TSE-2627111228932",
       "department": "Planning & Development Department",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=101546"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106600"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=101546"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106600"
         }
       ],
-      "id": "adf887759d7c",
-      "first_seen": "2026-12-02T17:40:25+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "id": "273b00e49d87",
+      "first_seen": "2026-12-04T10:40:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=101546"
+      "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106600"
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627121230483 Construction of Remaining Portion of Boundary Wall Commissioner House Zhob (Small Civil Works upto 25 Million PKR)",
-      "ref_no": "TSE-2627121230483",
-      "department": "Communication Works , Physical Planning & HousingDepartment",
+      "title": "TSE-2627121230273 PROCUREMENT OF HYBRID / ON-GRID SOLAR SYSTEM 100KW WITH COMPLETE INSTALLATION, COMMISSIONING & NET METERING AT CASVAB CAMPUS, UNIVERSITY OF BALOCHISTAN (Works (Electrical and Mechincal))",
+      "ref_no": "TSE-2627121230273",
+      "department": "University Of Balochistan",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106740"
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=105943"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106740"
-        },
-        {
-          "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/d1a84b24-df35-4ba3-825b-d55e90eb5387.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=105943"
         }
       ],
-      "id": "248488641a38",
-      "first_seen": "2026-12-02T18:10:29+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document",
-        "BOQ Document"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106740"
-    },
-    {
-      "section": "Tenders",
-      "title": "TSE-2627121230491 Office Building Repairing",
-      "ref_no": "TSE-2627121230491",
-      "department": "Health Department",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106741"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106741"
-        }
-      ],
-      "id": "be9f69650756",
-      "first_seen": "2026-12-02T18:10:29+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "id": "acf13d3b65cd",
+      "first_seen": "2026-12-04T10:40:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106741"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=105943"
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627121230503 Repair of Office Building (Operation & Maintenance Contracts)",
-      "ref_no": "TSE-2627121230503",
-      "department": "Health Department",
+      "title": "TSE-2627121230743 CONSTRUCTION OF DISTRICT EMERGENCY OPERATION CENTRE (DEOC) AT PDMA HEAD OFFICE QUETTA (Small Civil Works upto 25 Million PKR)",
+      "ref_no": "TSE-2627121230743",
+      "department": "Provincial Disaster Management Authority(PDMA)",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106743"
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106759"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106743"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106759"
         },
         {
           "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/f328c60c-9005-4ec3-9f5e-5311fb0d7a12.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/34ef96d6-fba8-4d1e-9fe3-3732ce7eb1c8.pdf"
         }
       ],
-      "id": "56cebc6f49a2",
-      "first_seen": "2026-12-02T18:10:29+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "id": "7af47b467731",
+      "first_seen": "2026-12-04T10:40:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106743"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106759"
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627121230523 Construction of AC Office and AC Residence of Proposed Subdivision at Murgha Kibzai, Zhob District (Large Civil Works more than 25 Million PKR)",
-      "ref_no": "TSE-2627121230523",
-      "department": "Communication Works , Physical Planning & HousingDepartment",
+      "title": "TSE-2627121231133 DRILLING & DEVELOPMENT OF BORES FOR AGRICULTURE PURPOSE IN DISTRICT KHARAN THROUGH PSDP 2026-27 [Z2026.1431] (Large Civil Works more than 25 Million PKR)",
+      "ref_no": "TSE-2627121231133",
+      "department": "Agriculture and Cooprative Department",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106742"
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106799"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106742"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106799"
         },
         {
           "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/4353402d-040e-4334-aceb-4ee246d3ff39.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/3d92b38b-cba1-4c08-9ebe-7a00cc1bd83b.pdf"
         }
       ],
-      "id": "666559a3d2dd",
-      "first_seen": "2026-12-02T18:10:29+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "id": "fc86ee705ca5",
+      "first_seen": "2026-12-04T10:40:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106742"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106799"
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627121230543 Construction of Tehsildar Office and Tehsildar Residence of Proposed Subdivision at Murgha Kibzai, Zhob District (Large Civil Works more than 25 Million PKR)",
-      "ref_no": "TSE-2627121230543",
-      "department": "Communication Works , Physical Planning & HousingDepartment",
+      "title": "TSE-2627121231161 Supply & Installation of Swimming Pool Heating System, Takatu Campus, BUITEMS.",
+      "ref_no": "TSE-2627121231161",
+      "department": "Balochistan University of Information Technology, Engineering and Management Sciences",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106745"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106744"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106745"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106744"
+        }
+      ],
+      "id": "ae0b812b66ea",
+      "first_seen": "2026-12-04T10:40:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106744"
+    },
+    {
+      "section": "Tenders",
+      "title": "TSE-2627121231183 CONSTRUCTION OF SIDE DRAINS, CROSS DRAINS AND CHAMBERS AT DOKANI BABA CHOWK – ARBAB KARAM KHAN ROAD, QUETTA, AND MANHOLES AT DIFFERENT LOCATIONS OF QUETTA CITY FOR IMPROVEMENT OF SEWERAGE FLOW Tender's Information (Small Civil Works upto 25 Million PKR)",
+      "ref_no": "TSE-2627121231183",
+      "department": "Local Government Department",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106771"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106771"
         },
         {
           "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/aa29d549-8880-4150-a0be-d900b113bfd5.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/458eeec9-8a38-455c-b227-481917e9e0ff.pdf"
         }
       ],
-      "id": "a3a32f34449f",
-      "first_seen": "2026-12-02T18:10:29+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "id": "05b843c6e162",
+      "first_seen": "2026-12-04T10:40:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106745"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106771"
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627121230563 Construction of DC Complex Zhob (Large Civil Works more than 25 Million PKR)",
-      "ref_no": "TSE-2627121230563",
-      "department": "Communication Works , Physical Planning & HousingDepartment",
+      "title": "TSE-2627121231193 INSTALLATION OF SOLAR PUMPING SYSTEM ON BORES FOR AGRICULTURE PURPOSE IN DISTRICT KHARAN THROUGH PSDP 2026-27 [Z2026.1431] (Large Civil Works more than 25 Million PKR)",
+      "ref_no": "TSE-2627121231193",
+      "department": "Agriculture and Cooprative Department",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106747"
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106803"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106747"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106803"
         },
         {
           "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/3f7c34a9-0d79-4f6e-beac-2ba1ca682612.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/738a3f1d-5744-4ad5-9516-27df05c43601.pdf"
         }
       ],
-      "id": "3cd43edfb06f",
-      "first_seen": "2026-12-02T12:10:30+00:00",
-      "scraped_at": "2026-12-02T18:10:29+00:00",
+      "id": "d64ae44a9c25",
+      "first_seen": "2026-12-04T10:40:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106747"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106803"
+    },
+    {
+      "section": "Tenders",
+      "title": "TSE-2627121231203 Repair and Renovation of DIG Office Building Sibi- FY 2026-27 (Small Civil Works upto 25 Million PKR)",
+      "ref_no": "TSE-2627121231203",
+      "department": "Police Department",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106802"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106802"
+        },
+        {
+          "type": "BOQ Document",
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/68addb13-116a-44a2-8ebb-ea8b7584e089.pdf"
+        }
+      ],
+      "id": "05b6bee68669",
+      "first_seen": "2026-12-04T12:10:28+00:00",
+      "scraped_at": "2026-12-04T12:10:28+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document",
+        "BOQ Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106802"
     }
   ]
 }

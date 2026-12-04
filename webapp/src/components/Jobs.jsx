@@ -1,5 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SOFTWARE_LABEL, isSoftwareJob } from '../lib/software'
+import { getProfession, saveProfession } from '../lib/profession'
+import { useSaved } from '../hooks/useSaved'
+import ProfessionGate from './ProfessionGate'
+import SavedJobs from './SavedJobs'
+import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
 const PAGE_SIZE = 8
@@ -29,7 +34,11 @@ export default function Jobs({ api, notify }) {
   const { jobs, status, error, loading, newIds, refreshing, refreshMessage, refresh } = api
   const [q, setQ] = useState('')
   const [src, setSrc] = useState('all')
-  const [cat, setCat] = useState('all')
+  // Category dropdown hi profession hai — gate tab tak dikhta hai jab tak set na ho.
+  const [cat, setCat] = useState(() => getProfession() || 'all')
+  const [profSet, setProfSet] = useState(() => getProfession() !== null)
+  const [view, setView] = useState('all')
+  const saved = useSaved('jobs')
   const [mobile, setMobile] = useState(() => window.matchMedia(MOBILE_WIDTH).matches)
   const [anchor, setAnchor] = useState(linkedJob)
   const scrollTarget = useRef(anchor)
@@ -90,6 +99,21 @@ export default function Jobs({ api, notify }) {
     })
   }, [jobs, q, src, cat])
 
+  // Profession ke mutabiq total (search/source se pehle wala count)
+  const profCount = useMemo(
+    () => jobs.filter((j) => {
+      if (cat === 'all') return true
+      if (cat === SOFTWARE_LABEL) return isSoftwareJob(j)
+      return j.category === cat
+    }).length,
+    [jobs, cat]
+  )
+
+  const starredJobs = useMemo(
+    () => jobs.filter((j) => saved.ids.has(String(j.id))),
+    [jobs, saved.ids]
+  )
+
   const page = mobile ? Math.floor(Math.max(0, filtered.findIndex((job) => job.id === anchor)) / PAGE_SIZE) : 0
   const start = page * PAGE_SIZE
   const visibleJobs = mobile ? filtered.slice(start, start + PAGE_SIZE) : filtered
@@ -111,22 +135,88 @@ export default function Jobs({ api, notify }) {
   }
 
   const hasFilters = Boolean(q) || src !== 'all' || cat !== 'all'
-  const clearFilters = () => {
+  // Category = profession — badalte hi localStorage me save ho jata hai.
+  const pickCategory = (value) => {
     setAnchor('')
+    setCat(value)
+    saveProfession(value)
+    setProfSet(true)
+  }
+  const clearFilters = () => {
     setQ('')
     setSrc('all')
-    setCat('all')
+    pickCategory('all')
+  }
+
+  const head = (
+    <div className="sec-head jobs-head">
+      <h1>Government jobs</h1>
+      <p className="jobs-switch">
+        Category filter me apna profession chunein (Software / IT bhi) — sirf
+        wohi jobs dikhengi. ☆ star se save karein, <b>Saved</b> tab me milengi.
+      </p>
+    </div>
+  )
+
+  const tabs = (
+    <div className="sub-tabs" role="tablist" aria-label="Jobs and saved jobs">
+      <button
+        type="button"
+        role="tab"
+        aria-selected={view === 'all'}
+        className={`sub-tab${view === 'all' ? ' active' : ''}`}
+        onClick={() => setView('all')}
+      >
+        📋 All jobs <span className="sub-tab-count">{profCount}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={view === 'saved'}
+        className={`sub-tab${view === 'saved' ? ' active' : ''}`}
+        onClick={() => { setView('saved'); setAnchor('') }}
+      >
+        ⭐ Saved <span className="sub-tab-count">{starredJobs.length}</span>
+      </button>
+    </div>
+  )
+
+  // Pehli baar: list dikhane se pehle profession set karna hoga.
+  if (!profSet && !anchor) {
+    return (
+      <section className="jobs" id="jobs">
+        <div className="wrap">
+          {head}
+          <ProfessionGate onPick={pickCategory} />
+        </div>
+      </section>
+    )
+  }
+
+  // Saved view: sirf is panel se ★ ki gayi jobs.
+  if (view === 'saved') {
+    return (
+      <section className="jobs" id="jobs">
+        <div className="wrap">
+          {head}
+          {tabs}
+          {loading ? (
+            <div className="grid jobs-grid" aria-hidden="true">
+              {[0, 1, 2].map((i) => <div className="card job-skeleton" key={i} />)}
+            </div>
+          ) : (
+            <SavedJobs jobs={starredJobs} newIds={newIds} saved={saved} />
+          )}
+        </div>
+      </section>
+    )
   }
 
   return (
     <section className="jobs" id="jobs">
       <div className="wrap">
-        <div className="sec-head jobs-head">
-          <h1>Government jobs</h1>
-          <p className="jobs-switch">
-            Software/IT roles ke liye neeche category filter me <b>Software / IT</b> select karein.
-          </p>
-        </div>
+        {head}
+        {tabs}
 
         {/* status bar: API state + last run + manual refresh */}
         <div className="feed-bar" role="status" aria-live="polite">
@@ -187,10 +277,10 @@ export default function Jobs({ api, notify }) {
             <select
               className="f-select"
               value={cat}
-              onChange={(e) => { setAnchor(''); setCat(e.target.value) }}
-              aria-label="Filter by category"
+              onChange={(e) => pickCategory(e.target.value)}
+              aria-label="Filter by profession / category"
             >
-              <option value="all">All categories</option>
+              <option value="all">All jobs</option>
               {categories.map((c) => (
                 <option key={c} value={c}>
                   {c}
@@ -267,6 +357,7 @@ export default function Jobs({ api, notify }) {
                       NEW
                     </span>
                   )}
+                  <StarButton on={saved.has(j.id)} onToggle={() => saved.toggle(j.id)} />
                 </div>
                 <h3>
                   {j.url ? (

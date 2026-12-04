@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLiveScraper } from '../hooks/useLiveScraper'
+import { useSaved } from '../hooks/useSaved'
+import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
 const PAGE_SIZE = 12
@@ -34,6 +36,7 @@ const telHref = (phone) => 'tel:' + phone.replace(/[^\d+]/g, '')
 
 export default function LiveScraper() {
   const { isRunning, stats, sources, jobs, error, startScraping } = useLiveScraper()
+  const saved = useSaved('jobs')
   const [starting, setStarting] = useState(false)
   const [q, setQ] = useState('')
   const [src, setSrc] = useState('all')
@@ -339,6 +342,7 @@ export default function LiveScraper() {
                     {job.category && <span className="job-cat">{job.category}</span>}
                     {job.is_new && <span className="job-new" aria-label="New">NEW</span>}
                   </div>
+                  <StarButton on={saved.has(job.id)} onToggle={() => saved.toggle(job.id)} />
                 </div>
 
                 <h3>
