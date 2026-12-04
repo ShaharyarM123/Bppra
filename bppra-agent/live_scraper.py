@@ -122,6 +122,7 @@ class LiveScraper:
     def _worker(self):
         import yaml
         from main import LISTING_URLS, find_existing
+        import alerts
 
         try:
             with open(BASE / "config.yaml", encoding="utf-8") as f:
@@ -132,6 +133,7 @@ class LiveScraper:
         filter_cfg = cfg.get("filters", {})
         categories = cfg.get("categories", {})
         from_date, to_date = filters.date_window(filter_cfg)
+        new_jobs_found = []
 
         self.add_log("🚀 Agent initiated: Starting live scrape across government & BPPRA portals...", "info")
         self.broadcast("start", {"started_at": self.started_at})
@@ -228,6 +230,8 @@ class LiveScraper:
                 }
                 self.jobs.append(job_clean)
                 self.broadcast("job_found", job_clean)
+                if is_new:
+                    new_jobs_found.append(job_clean)
 
             self.sources[source_key]["status"] = "completed"
             self.sources[source_key]["count"] = found_this_source
@@ -237,6 +241,14 @@ class LiveScraper:
         # Finished all
         self.finished_at = datetime.now(timezone.utc).isoformat()
         self.is_running = False
+        # Naye jobs par keyword alert rules (site ke Alerts tab se).
+        if new_jobs_found:
+            try:
+                checked = alerts.check_jobs(cfg, new_jobs_found)
+                if checked["matched"]:
+                    self.add_log(f"🔔 Alerts: {checked['matched']} matched, {checked['sent']} emailed.", "ok")
+            except Exception as e:  # noqa: BLE001 - scrape fail na ho
+                self.add_log(f"🔔 Alerts failed: {e}", "fail")
         summary = self.get_stats()
         self.add_log(f"🎉 Scraping cycle finished! {len(self.jobs)} items found, {self.new_count} newly added. Total DB jobs: {summary['total_in_db']}", "ok")
         self.broadcast("complete", summary)

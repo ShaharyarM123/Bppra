@@ -53,7 +53,7 @@ def subscribe(payload, config):
     """
     email = str(payload.get("email") or "").strip().lower()
     if not emailer.valid_email(email):
-        raise ValueError("email sahi format me nahi hai")
+        raise ValueError("invalid email address format")
     source = str(payload.get("source") or "site")[:60]
     now = _now()
     with storage.connect() as conn:
@@ -74,23 +74,23 @@ def subscribe(payload, config):
     cfg = emailer.smtp_config(config)
     result["email_configured"] = emailer.configured(cfg)
     if not result["email_configured"]:
-        result["message"] = ("Email save ho gaya (SMTP set nahi — welcome"
-                             " email nahi gayi). .env.example dekhein.")
+        result["message"] = ("Email saved (SMTP not set — welcome email"
+                             " skipped). See .env.example to enable.")
         return result
     ok, message = emailer.send(
         cfg,
-        "✅ HireLoom subscription confirm",
+        "✅ HireLoom subscription confirmed",
         "\n".join([
-            "Aapki subscription confirm ho gayi! ✅",
+            "Your subscription is confirmed! ✅",
             "",
-            "Ab aapko naye government jobs / BPPRA tenders ke email alerts",
-            "milenge — jab bhi agent ko kuch naya mile.",
+            "You will now get email alerts for new government jobs and",
+            "BPPRA tenders — whenever the agent finds a match.",
             "",
             f"Email: {email}",
-            "Frequency: har naye jobs run par (roz kai bar tak)",
+            "Frequency: on every new-jobs agent run",
             "",
-            "Unsubscribe: is email ka reply karein 'STOP' likh kar, ya site ke",
-            "footer me unsubscribe button dabayein.",
+            "Unsubscribe: reply to this email with 'STOP', or use the",
+            "unsubscribe button in the site footer.",
             "",
             "— HireLoom Agent",
         ]),
@@ -105,7 +105,7 @@ def unsubscribe(payload):
     """active -> unsubscribed. Returns True agar badla."""
     email = str(payload.get("email") or "").strip().lower()
     if not emailer.valid_email(email):
-        raise ValueError("email sahi format me nahi hai")
+        raise ValueError("invalid email address format")
     with storage.connect() as conn:
         done = conn.execute(
             "UPDATE subscribers SET status='unsubscribed', unsubscribed_at=?"
@@ -121,20 +121,20 @@ def send_digest(config, jobs):
     Returns (sent, failed, skipped_reason). SMTP off -> (0, 0, reason).
     """
     if not jobs:
-        return 0, 0, "koi nayi job nahi"
+        return 0, 0, "no new jobs"
     email_cfg = emailer.smtp_config(config)
     if not emailer.configured(email_cfg):
-        return 0, 0, "SMTP configured nahi (sirf desktop alerts chalenge)"
+        return 0, 0, "SMTP not configured (desktop alerts only)"
     limit = int(((config.get("notifications") or {}).get("email") or {})
                 .get("max_subscribers_per_run") or DEFAULT_DIGEST_LIMIT)
     recipients = active_emails(limit)
     if not recipients:
-        return 0, 0, "koi active subscriber nahi"
+        return 0, 0, "no active subscribers"
 
     site = str(((config.get("notifications") or {}).get("email") or {})
                .get("site_url") or "").rstrip("/")
     top = jobs[:DIGEST_JOBS_MAX]
-    lines = [f"Nayi jobs mili: {len(jobs)}", ""]
+    lines = [f"New jobs found: {len(jobs)}", ""]
     for job in top:
         lines.append(f"* {job['title']}")
         meta = [job.get("source") or "", job.get("category") or ""]
@@ -145,12 +145,12 @@ def send_digest(config, jobs):
             lines.append(f"   {job['url']}")
         lines.append("")
     if len(jobs) > len(top):
-        lines.append(f"... aur {len(jobs) - len(top)} jobs.")
+        lines.append(f"... and {len(jobs) - len(top)} more jobs.")
         lines.append("")
     if site:
-        lines.append(f"Poori list: {site}/jobs/")
-    lines += ["", "Unsubscribe: reply me 'STOP' likhein.", "— HireLoom Agent"]
-    subject = f"HireLoom: {len(jobs)} nayi job" + (
+        lines.append(f"Full list: {site}/jobs/")
+    lines += ["", "Unsubscribe: reply with 'STOP'.", "— HireLoom Agent"]
+    subject = f"HireLoom: {len(jobs)} new job" + (
         "s" if len(jobs) != 1 else "") + f" — {datetime.now():%d %b}"
     body = "\n".join(lines)
 

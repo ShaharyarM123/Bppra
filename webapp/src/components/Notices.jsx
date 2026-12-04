@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getProfession, saveProfession, noticeMatchesProfession, PROFESSIONS } from '../lib/profession'
 import { useSaved } from '../hooks/useSaved'
-import { useReminders } from '../hooks/useReminders'
+import { useAlerts } from '../hooks/useAlerts'
 import ProfessionGate from './ProfessionGate'
-import RemindersList from './RemindersList'
-import RemindButton from './RemindButton'
+import AlertRules from './AlertRules'
 import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
@@ -90,7 +89,7 @@ export default function Notices({ feed }) {
   const [view, setView] = useState('notices')
   const [prof, setProf] = useState(() => getProfession())
   const saved = useSaved('notices')
-  const reminders = useReminders('notice')
+  const alerts = useAlerts('notice')
   const [q, setQ] = useState('')
   const [section, setSection] = useState('all')
   const [docType, setDocType] = useState('all')
@@ -129,16 +128,6 @@ export default function Notices({ feed }) {
   const starredPosts = useMemo(
     () => posts.filter((p) => saved.ids.has(String(p.id))),
     [posts, saved.ids]
-  )
-
-  // Jis notice par abhi pending reminder hai — ⏰ highlighted.
-  const remindedIds = useMemo(
-    () => new Set(
-      reminders.items
-        .filter((r) => r.status === 'pending' || r.status === 'sending')
-        .map((r) => r.item_id)
-    ),
-    [reminders.items]
   )
 
   const filtered = useMemo(() => {
@@ -207,13 +196,6 @@ export default function Notices({ feed }) {
               onToggle={() => saved.toggle(p.id)}
               label="notice"
             />
-            <RemindButton
-              kind="notice"
-              item={{ id: p.id, title: p.title, url: primary }}
-              hasPending={remindedIds.has(String(p.id))}
-              busy={reminders.busy}
-              onCreate={reminders.create}
-            />
           </div>
         </div>
 
@@ -262,13 +244,13 @@ export default function Notices({ feed }) {
     <div className="sec-head jobs-head notices-head">
       <h1>
         {view === 'saved' ? 'Saved notices'
-          : view === 'reminders' ? 'Notice reminders' : 'BPPRA tenders & notices'}
+          : view === 'alerts' ? 'Notice alerts' : 'BPPRA tenders & notices'}
       </h1>
       <p>
         {view === 'saved'
-          ? 'Sirf Notices panel se ★ ki gayi tenders & notices — doosri panel ki save yahan nahi aayegi.'
-          : view === 'reminders'
-            ? '⏰ se set kiye gaye reminders — due par Gmail email (ya desktop popup) par yaad aayega.'
+          ? 'Only notices starred from the Notices panel — saves from other panels do not appear here.'
+          : view === 'alerts'
+            ? 'Keyword alerts for notices — the agent emails you the moment a matching new notice or tender is scraped.'
             : 'Direct posting and document URLs from the new BPPRA site — filter before you open.'}
       </p>
     </div>
@@ -297,14 +279,11 @@ export default function Notices({ feed }) {
       <button
         type="button"
         role="tab"
-        aria-selected={view === 'reminders'}
-        className={`sub-tab${view === 'reminders' ? ' active' : ''}`}
-        onClick={() => { setView('reminders'); setPage(0) }}
+        aria-selected={view === 'alerts'}
+        className={`sub-tab${view === 'alerts' ? ' active' : ''}`}
+        onClick={() => { setView('alerts'); setPage(0) }}
       >
-        ⏰ Reminders{' '}
-        <span className="sub-tab-count">
-          {reminders.items.filter((r) => r.status === 'pending').length}
-        </span>
+        🔔 Alerts <span className="sub-tab-count">{alerts.rules.length}</span>
       </button>
     </div>
   )
@@ -317,21 +296,26 @@ export default function Notices({ feed }) {
           {head}
           <ProfessionGate
             onPick={pickProfession}
-            heading="Profession chunein — notices bhi usi ke mutabiq"
+            heading="Choose your profession — notices follow it too"
           />
         </div>
       </section>
     )
   }
 
-  // Reminders view: is panel (notice) ke sare reminders.
-  if (view === 'reminders') {
+  // Alerts view: is panel (notice) ke keyword alert rules + email log.
+  if (view === 'alerts') {
     return (
       <section className="jobs notices" id="notices">
         <div className="wrap">
           {head}
           {tabs}
-          <RemindersList reminders={reminders} what="notice" />
+          <AlertRules
+            alerts={alerts}
+            kind="notice"
+            options={SECTION_ORDER}
+            optionLabel="section"
+          />
         </div>
       </section>
     )
@@ -355,10 +339,10 @@ export default function Notices({ feed }) {
           )}
           {!loading && starredPosts.length === 0 && (
             <div className="feed-empty">
-              <b>Abhi koi notice save nahi.</b>
+              <b>No saved notices yet.</b>
               <p>
-                Notices list me card ke upar <b>☆</b> dabayein — wahi notice yahan
-                <b> Saved</b> me aa jayegi.
+                Press <b>☆</b> on a card in the Notices list — it shows up
+                here under <b>Saved</b>.
               </p>
             </div>
           )}
@@ -502,14 +486,14 @@ export default function Notices({ feed }) {
             {error ? (
               <>
                 <b>Can't reach the agent.</b>
-                <p><code>python api_server.py</code> chalayen — feed apne aap reload ho jayega.</p>
+                <p><code>python api_server.py</code> — the feed reloads automatically.</p>
               </>
             ) : (
               <>
-                <b>Abhi koi notice tracked nahi.</b>
+                <b>No notices tracked yet.</b>
                 <p>
-                  Pehle ek scrape karein: <code>python main.py --notices</code>{' '}
-                  ya regular agent run.
+                  Scrape once: <code>python main.py --notices</code>{' '}
+                  or a regular agent run.
                 </p>
               </>
             )}
@@ -518,10 +502,10 @@ export default function Notices({ feed }) {
 
         {!loading && posts.length > 0 && filtered.length === 0 && (
           <div className="feed-empty">
-            <b>Koi notice filters se match nahi hui.</b>
+            <b>No notices match these filters.</b>
             <p>
-              Search ya filters badlein —{' '}
-              <button className="link-btn" onClick={clearFilters}>sab notices dikhayein</button>
+              Change the search or filters —{' '}
+              <button className="link-btn" onClick={clearFilters}>show all notices</button>
             </p>
           </div>
         )}

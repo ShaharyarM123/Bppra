@@ -21,6 +21,7 @@ except Exception:
 
 import yaml
 
+import alerts
 import filters
 import storage
 import subscribers
@@ -229,6 +230,14 @@ def run_once(cfg) -> tuple:
         print(f"  [OK] BPPRA-Notices: {notice_data['count']} tender/notice posts")
         if notice_data.get("sections_failed"):
             print(f"       cached sections: {', '.join(notice_data['sections_failed'])}")
+        # Nayi notices par notice-alert rules (site ke Alerts tab se).
+        try:
+            checked = alerts.check_notices(cfg, notice_data)
+            if checked["matched"]:
+                print(f"  [ALERTS] notices: {checked['matched']} matched,"
+                      f" {checked['sent']} emailed")
+        except Exception as e:  # noqa: BLE001 - alert fail ho to run na ruke
+            print(f"  [ALERTS] notices fail: {e}")
     except Exception as e:
         failed.append("BPPRA-Notices")
         print(f"  [FAIL] BPPRA-Notices: {e}")
@@ -251,6 +260,15 @@ def run_once(cfg) -> tuple:
                       + (f", {failed_digest} fail" if failed_digest else ""))
         except Exception as e:  # noqa: BLE001 - digest fail ho to run na ruke
             print(f"[EMAIL-DIGEST] fail: {e}")
+    # Naye jobs par keyword alert rules (site ke Alerts tab se).
+    if new_jobs:
+        try:
+            checked = alerts.check_jobs(cfg, new_jobs)
+            if checked["matched"]:
+                print(f"[ALERTS] jobs: {checked['matched']} matched,"
+                      f" {checked['sent']} emailed")
+        except Exception as e:  # noqa: BLE001 - alert fail ho to run na ruke
+            print(f"[ALERTS] jobs fail: {e}")
     if failed:
         print(f"Failed sources: {', '.join(failed)}")
     if new_jobs:
@@ -319,6 +337,13 @@ def main():
         print(f"[NOTICES] {result['count']} posts -> data/bppra_notices.json")
         print(f"  OK: {', '.join(result['sections_ok']) or '-'}"
               f" | Failed: {', '.join(result['sections_failed']) or '-'}")
+        try:
+            checked = alerts.check_notices(cfg, result)
+            if checked["matched"]:
+                print(f"  [ALERTS] {checked['matched']} matched,"
+                      f" {checked['sent']} emailed")
+        except Exception as e:  # noqa: BLE001
+            print(f"  [ALERTS] fail: {e}")
         for post in result["posts"][:10]:
             print(f"  - [{post['section']}] {post['title'][:70]}")
             print(f"    {post['url']}")

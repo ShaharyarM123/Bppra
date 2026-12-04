@@ -67,10 +67,10 @@ def send(cfg, subject, text, to=None):
     to=None -> config ka fixed `to`; warna dynamic recipient (subscribers).
     """
     if not configured(cfg):
-        return False, "SMTP configured nahi (config.yaml username + .env password)"
+        return False, "SMTP not configured (set config.yaml username + .env password)"
     recipient = (to or cfg["to"] or "").strip()
     if not valid_email(recipient):
-        return False, f"recipient email valid nahi: {recipient!r}"
+        return False, f"invalid recipient email: {recipient!r}"
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = cfg["username"]
@@ -83,6 +83,6 @@ def send(cfg, subject, text, to=None):
             server.ehlo()
             server.login(cfg["username"], cfg["password"])
             server.send_message(msg)
-        return True, f"email bheja -> {recipient}"
+        return True, f"email sent -> {recipient}"
     except Exception as error:  # noqa: BLE001 - koi bhi SMTP/network error
-        return False, f"email fail: {error}"
+        return False, f"email failed: {error}"

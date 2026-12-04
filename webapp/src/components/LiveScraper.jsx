@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLiveScraper } from '../hooks/useLiveScraper'
 import { useSaved } from '../hooks/useSaved'
-import { useReminders } from '../hooks/useReminders'
-import RemindButton from './RemindButton'
 import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
@@ -39,17 +37,7 @@ const telHref = (phone) => 'tel:' + phone.replace(/[^\d+]/g, '')
 export default function LiveScraper() {
   const { isRunning, stats, sources, jobs, error, startScraping } = useLiveScraper()
   const saved = useSaved('jobs')
-  const reminders = useReminders('job')
 
-  // Pending reminder wali job par ⏰ highlighted (list Jobs panel ke Reminders tab me).
-  const remindedIds = useMemo(
-    () => new Set(
-      reminders.items
-        .filter((r) => r.status === 'pending' || r.status === 'sending')
-        .map((r) => r.item_id)
-    ),
-    [reminders.items]
-  )
   const [starting, setStarting] = useState(false)
   const [q, setQ] = useState('')
   const [src, setSrc] = useState('all')
@@ -320,22 +308,22 @@ export default function LiveScraper() {
 
         {jobs.length === 0 && (
           <div className="feed-empty">
-            <b>{isRunning ? 'Scraping… jobs are streaming in.' : 'Abhi is session me koi job discover nahi hui.'}</b>
+            <b>{isRunning ? 'Scraping… jobs are streaming in.' : 'No jobs discovered in this session yet.'}</b>
             <p>
               <button className="link-btn" onClick={handleStart} disabled={isRunning || starting}>
                 ⚡ Start Agent Scraping
               </button>{' '}
-              — jobs yahan live cards me aa jayengi.
+              — jobs appear here as live cards.
             </p>
           </div>
         )}
 
         {jobs.length > 0 && filtered.length === 0 && (
           <div className="feed-empty">
-            <b>Koi job filters se match nahi hui.</b>
+            <b>No jobs match these filters.</b>
             <p>
-              Search ya source badlein —{' '}
-              <button className="link-btn" onClick={clearFilters}>sab jobs dikhayein</button>
+              Change the search or source —{' '}
+              <button className="link-btn" onClick={clearFilters}>show all jobs</button>
             </p>
           </div>
         )}
@@ -357,13 +345,6 @@ export default function LiveScraper() {
                   </div>
                   <div className="card-actions">
                     <StarButton on={saved.has(job.id)} onToggle={() => saved.toggle(job.id)} />
-                    <RemindButton
-                      kind="job"
-                      item={{ id: job.id, title: job.title, url: job.url }}
-                      hasPending={remindedIds.has(String(job.id))}
-                      busy={reminders.busy}
-                      onCreate={reminders.create}
-                    />
                   </div>
                 </div>
 

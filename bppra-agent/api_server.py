@@ -4,13 +4,11 @@ import json
 import os
 import sqlite3
 import sys
-import threading
-import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
-import reminders
+import alerts
 import storage
 import subscribers
 from main import load_config
@@ -129,25 +127,13 @@ def push_public_key():
     return web_push.public_key() if (config.get("web_push") or {}).get("enabled") else None
 
 
-def get_reminders(kind=None):
-    items = reminders.list_reminders(kind)
+def get_alerts(kind=None):
+    rules = alerts.list_rules(kind)
+    log = alerts.recent_log(kind)
     cfg = emailer.smtp_config(load_config())
-    return {"reminders": items, "count": len(items),
+    return {"rules": rules, "log": log, "count": len(rules),
             "email_configured": emailer.configured(cfg),
             "email_to": cfg["to"] if emailer.configured(cfg) else ""}
-
-
-def _reminder_worker():
-    """Har 30s me due reminders deliver karo (email ya desktop popup)."""
-    while True:
-        time.sleep(30)
-        try:
-            fired = reminders.fire_due(load_config())
-            for rid, delivery in fired:
-                print(f"[reminders] #{rid} {delivery['channel']}: "
-                      f"{delivery['message']}")
-        except Exception as error:  # noqa: BLE001 - worker kabhi na mare
-            print(f"[reminders] worker fail: {error}")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -233,7 +219,7 @@ class Handler(BaseHTTPRequestHandler):
         push = path.startswith("/push/")
         try:
             if path == "/":
-                self._send(200, {"name": "HireLoom API", "endpoints": ["/jobs", "/jobs/after", "/notices", "/reminders", "/subscribers", "/status", "/notifications", "/scrape/status", "/scrape/stream"]})
+                self._send(200, {"name": "HireLoom API", "endpoints": ["/jobs", "/jobs/after", "/notices", "/alerts", "/subscribers", "/status", "/notifications", "/scrape/status", "/scrape/stream"]})
             elif path == "/jobs":
                 jobs = get_jobs(query.get("limit", [100])[0])
                 self._send(200, {"jobs": jobs, "count": len(jobs)})
@@ -249,8 +235,8 @@ class Handler(BaseHTTPRequestHandler):
                                                   read_through=query.get("read_through", [0])[0]))
             elif path == "/notices":
                 self._send(200, get_notices(query.get("limit", [500])[0]))
-            elif path == "/reminders":
-                self._send(200, get_reminders(query.get("kind", [None])[0]))
+            elif path == "/alerts":
+                self._send(200, get_alerts(query.get("kind", [None])[0]))
             elif path == "/subscribers":
                 items = subscribers.list_subscribers()
                 cfg = emailer.smtp_config(load_config())
@@ -285,13 +271,22 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/notices/refresh":
             try:
+                config = load_config()
                 result = fetch_notices()
+                # Nayi notices par notice-alert rules bhi check.
+                try:
+                    checked = alerts.check_notices(config, result)
+                    if checked["matched"]:
+                        print(f"[alerts] notices: {checked['matched']} matched,"
+                              f" {checked['sent']} emailed")
+                except Exception as error:  # noqa: BLE001 - refresh fail na ho
+                    print(f"[alerts] notices check fail: {error}")
                 self._send(200, {"ok": True, "count": result["count"],
                                  "generated_at": result["generated_at"]})
             except Exception as error:  # noqa: BLE001
                 self._send(503, {"ok": False, "error": str(error)})
             return
-        if path in ("/reminders", "/reminders/cancel", "/subscribe", "/unsubscribe"):
+        if path in ("/alerts", "/alerts/delete", "/subscribe", "/unsubscribe"):
             try:
                 length = int(self.headers.get("Content-Length", 0))
                 if not (0 < length <= 4096) or self.headers.get_content_type() != "application/json":
@@ -301,10 +296,9 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(payload, dict):
                     raise ValueError("Expected a JSON object")
                 config = load_config()
-                if path == "/reminders":
-                    reminder, delivery = reminders.create(payload, config)
-                    self._send(200, {"ok": True, "reminder": reminder,
-                                     "delivery": delivery})
+                if path == "/alerts":
+                    rule = alerts.create(payload)
+                    self._send(200, {"ok": True, "rule": rule})
                 elif path == "/subscribe":
                     result = subscribers.subscribe(payload, config)
                     self._send(200, result)
@@ -314,11 +308,11 @@ class Handler(BaseHTTPRequestHandler):
                     rid = payload.get("id")
                     if not isinstance(rid, int):
                         raise ValueError("id (integer) required")
-                    if reminders.cancel(rid):
+                    if alerts.delete(rid):
                         self._send(200, {"ok": True})
                     else:
                         self._send(409, {"ok": False,
-                                         "error": "pending reminder nahi mila"})
+                                         "error": "alert rule not found"})
             except ValueError as error:
                 self._send(400, {"error": str(error)})
             except (OSError, sqlite3.Error):
@@ -374,8 +368,6 @@ def main():
     storage.initialize()
     print(f"HireLoom API -> http://localhost:{PORT}/jobs")
     print(f"Database    -> {storage.DB_PATH}")
-    threading.Thread(target=_reminder_worker, daemon=True,
-                     name="reminder-worker").start()
     server = HireLoomServer((HOST, PORT), Handler)
     try:
         server.serve_forever()

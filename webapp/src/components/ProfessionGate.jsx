@@ -2,7 +2,7 @@ import { PROFESSIONS, PROFESSION_META } from '../lib/profession'
 
 // Pehli baar user ko list dikhane se pehle profession chunna hota hai —
 // uske baad sirf usi profession ki jobs/notices dikhti hain.
-export default function ProfessionGate({ onPick, heading = 'Apna profession chunein' }) {
+export default function ProfessionGate({ onPick, heading = 'Choose your profession' }) {
   return (
     <div className="prof-gate" role="group" aria-label={heading}>
       <div className="prof-gate-head">
@@ -10,9 +10,9 @@ export default function ProfessionGate({ onPick, heading = 'Apna profession chun
         <div>
           <h2>{heading}</h2>
           <p>
-            Agent sirf aapki profession ki jobs & notices dikhayega — pehle apna
-            profession chunein. Baad me <b>All jobs</b> par badal kar sari
-            categories dekh sakte hain.
+            The agent shows only jobs &amp; notices for your profession — pick
+            yours first. You can switch to <b>All jobs</b> later to see every
+            category.
           </p>
         </div>
       </div>
@@ -31,7 +31,7 @@ export default function ProfessionGate({ onPick, heading = 'Apna profession chun
         <button type="button" className="prof-card all" onClick={() => onPick('all')}>
           <span className="prof-emoji" aria-hidden="true">✨</span>
           <b>All jobs</b>
-          <span className="prof-blurb">Sari categories — kuch bhi nahi chupao</span>
+          <span className="prof-blurb">Every category — nothing hidden</span>
         </button>
       </div>
     </div>

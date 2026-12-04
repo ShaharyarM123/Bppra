@@ -64,22 +64,28 @@ CREATE TABLE IF NOT EXISTS alert_outbox (
     due_at INTEGER NOT NULL DEFAULT 0,
     lease_until INTEGER NOT NULL DEFAULT 0
 );
-CREATE TABLE IF NOT EXISTS reminders (
+CREATE TABLE IF NOT EXISTS alert_rules (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     kind TEXT NOT NULL,
-    item_id TEXT NOT NULL DEFAULT '',
+    keywords TEXT NOT NULL DEFAULT '',
+    filter TEXT NOT NULL DEFAULT '',
+    enabled INTEGER NOT NULL DEFAULT 1,
+    matches INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    last_match_at TEXT
+);
+CREATE TABLE IF NOT EXISTS alert_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    rule_id INTEGER NOT NULL,
+    kind TEXT NOT NULL,
     title TEXT NOT NULL,
     url TEXT NOT NULL DEFAULT '',
-    note TEXT NOT NULL DEFAULT '',
-    remind_at TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'pending',
-    channel TEXT NOT NULL DEFAULT '',
-    attempts INTEGER NOT NULL DEFAULT 0,
-    claim_at TEXT NOT NULL DEFAULT '',
-    created_at TEXT NOT NULL,
-    sent_at TEXT
+    matched TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'sent',
+    message TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS reminders_due ON reminders(status, remind_at);
+CREATE INDEX IF NOT EXISTS alert_log_recent ON alert_log(kind, id);
 CREATE TABLE IF NOT EXISTS subscribers (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     email TEXT NOT NULL UNIQUE,
@@ -107,6 +113,8 @@ def initialize():
     with connect() as conn:
         conn.executescript(SCHEMA)
         conn.execute("BEGIN IMMEDIATE")
+        # Purana per-item reminders feature hata diya (ab alert rules).
+        conn.execute("DROP TABLE IF EXISTS reminders")
         cols = {row[1] for row in conn.execute("PRAGMA table_info(jobs)")}
         if "contact_email" not in cols:
             conn.execute("ALTER TABLE jobs ADD COLUMN contact_email TEXT")

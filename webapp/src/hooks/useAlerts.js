@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { API } from './useJobs'
 
-const CHANGED = 'hireloom:reminders-changed'
+const CHANGED = 'hireloom:alerts-changed'
 
 async function request(path, options) {
   const response = await fetch(API + path, { cache: 'no-store', ...options })
@@ -10,9 +10,11 @@ async function request(path, options) {
   return data
 }
 
-// Server-side reminders (Gmail email, warna desktop popup) — jobs aur notices.
-export function useReminders(kind) {
-  const [items, setItems] = useState([])
+// Server-side keyword alert rules — agent ko matching nayi job/notice mili
+// to seedha Gmail email. Jobs aur Notices ke rules alag-alag hote hain.
+export function useAlerts(kind) {
+  const [rules, setRules] = useState([])
+  const [log, setLog] = useState([])
   const [meta, setMeta] = useState({ email_configured: false, email_to: '' })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
@@ -20,8 +22,9 @@ export function useReminders(kind) {
 
   const load = useCallback(async () => {
     try {
-      const data = await request('/reminders' + (kind ? `?kind=${kind}` : ''))
-      setItems(Array.isArray(data.reminders) ? data.reminders : [])
+      const data = await request('/alerts' + (kind ? `?kind=${kind}` : ''))
+      setRules(Array.isArray(data.rules) ? data.rules : [])
+      setLog(Array.isArray(data.log) ? data.log : [])
       setMeta({
         email_configured: !!data.email_configured,
         email_to: data.email_to || '',
@@ -48,10 +51,24 @@ export function useReminders(kind) {
   const create = useCallback(async (payload) => {
     setBusy(true)
     try {
-      return await request('/reminders', {
+      return await request('/alerts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, kind }),
+      })
+    } finally {
+      setBusy(false)
+      window.dispatchEvent(new Event(CHANGED))
+    }
+  }, [kind])
+
+  const remove = useCallback(async (id) => {
+    setBusy(true)
+    try {
+      return await request('/alerts/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
       })
     } finally {
       setBusy(false)
@@ -59,15 +76,5 @@ export function useReminders(kind) {
     }
   }, [])
 
-  const cancel = useCallback(async (id) => {
-    const data = await request('/reminders/cancel', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-    })
-    window.dispatchEvent(new Event(CHANGED))
-    return data.ok
-  }, [])
-
-  return { items, meta, error, loading, busy, create, cancel, reload: load }
+  return { rules, log, meta, error, loading, busy, create, remove, reload: load }
 }

@@ -18,7 +18,7 @@ export const PROFESSION_META = {
   'Finance & Accounts': { emoji: '📊', blurb: 'Finance, accounts, audit & budget' },
   'Management & Director': { emoji: '🎯', blurb: 'Management, director & planning roles' },
   'Support & Lower Staff': { emoji: '🧹', blurb: 'Support, driver, attendant & staff' },
-  'Other': { emoji: '📎', blurb: 'Baaki sab categories' },
+  'Other': { emoji: '📎', blurb: 'Everything else' },
 }
 
 const KEY = 'hireloom.profession'

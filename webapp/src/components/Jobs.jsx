@@ -2,11 +2,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SOFTWARE_LABEL, isSoftwareJob } from '../lib/software'
 import { getProfession, saveProfession } from '../lib/profession'
 import { useSaved } from '../hooks/useSaved'
-import { useReminders } from '../hooks/useReminders'
+import { useAlerts } from '../hooks/useAlerts'
 import ProfessionGate from './ProfessionGate'
 import SavedJobs from './SavedJobs'
-import RemindersList from './RemindersList'
-import RemindButton from './RemindButton'
+import AlertRules from './AlertRules'
 import StarButton from './StarButton'
 
 const MOBILE_WIDTH = '(max-width: 768px)'
@@ -42,7 +41,7 @@ export default function Jobs({ api, notify }) {
   const [profSet, setProfSet] = useState(() => getProfession() !== null)
   const [view, setView] = useState('all')
   const saved = useSaved('jobs')
-  const reminders = useReminders('job')
+  const alerts = useAlerts('job')
   const [mobile, setMobile] = useState(() => window.matchMedia(MOBILE_WIDTH).matches)
   const [anchor, setAnchor] = useState(linkedJob)
   const scrollTarget = useRef(anchor)
@@ -118,14 +117,10 @@ export default function Jobs({ api, notify }) {
     [jobs, saved.ids]
   )
 
-  // Jis job par abhi pending reminder hai — us par ⏰ highlighted dikhega.
-  const remindedIds = useMemo(
-    () => new Set(
-      reminders.items
-        .filter((r) => r.status === 'pending' || r.status === 'sending')
-        .map((r) => r.item_id)
-    ),
-    [reminders.items]
+  // Alerts tab ke liye raw category options (Software/IT aggregation nahi).
+  const alertOptions = useMemo(
+    () => [...new Set(jobs.map((j) => j.category).filter(Boolean))].sort(),
+    [jobs]
   )
 
   const page = mobile ? Math.floor(Math.max(0, filtered.findIndex((job) => job.id === anchor)) / PAGE_SIZE) : 0
@@ -166,9 +161,9 @@ export default function Jobs({ api, notify }) {
     <div className="sec-head jobs-head">
       <h1>Government jobs</h1>
       <p className="jobs-switch">
-        Category filter me apna profession chunein (Software / IT bhi) — sirf
-        wohi jobs dikhengi. ☆ star se save karein, <b>Saved</b> tab me milengi,
-        ⏰ se reminder (email) set karein — <b>Reminders</b> tab me dekhein.
+        Pick your profession in the category filter (Software / IT included) —
+        only matching jobs show. ☆ star saves a job to the <b>Saved</b> tab,
+        and <b>Alerts</b> emails you the moment a matching new job is scraped.
       </p>
     </div>
   )
@@ -196,14 +191,11 @@ export default function Jobs({ api, notify }) {
       <button
         type="button"
         role="tab"
-        aria-selected={view === 'reminders'}
-        className={`sub-tab${view === 'reminders' ? ' active' : ''}`}
-        onClick={() => { setView('reminders'); setAnchor('') }}
+        aria-selected={view === 'alerts'}
+        className={`sub-tab${view === 'alerts' ? ' active' : ''}`}
+        onClick={() => { setView('alerts'); setAnchor('') }}
       >
-        ⏰ Reminders{' '}
-        <span className="sub-tab-count">
-          {reminders.items.filter((r) => r.status === 'pending').length}
-        </span>
+        🔔 Alerts <span className="sub-tab-count">{alerts.rules.length}</span>
       </button>
     </div>
   )
@@ -239,14 +231,14 @@ export default function Jobs({ api, notify }) {
     )
   }
 
-  // Reminders view: is panel (job) ke sare reminders — pending, sent, failed.
-  if (view === 'reminders') {
+  // Alerts view: is panel (job) ke keyword alert rules + email log.
+  if (view === 'alerts') {
     return (
       <section className="jobs" id="jobs">
         <div className="wrap">
           {head}
           {tabs}
-          <RemindersList reminders={reminders} what="job" />
+          <AlertRules alerts={alerts} kind="job" options={alertOptions} optionLabel="category" />
         </div>
       </section>
     )
@@ -352,16 +344,16 @@ export default function Jobs({ api, notify }) {
               <>
                 <b>Can't reach the agent.</b>
                 <p>
-                  <code>python api_server.py</code> chalayen — feed apne aap
-                  reload ho jayega.
+                  Start <code>python api_server.py</code> — the feed reloads
+                  automatically.
                 </p>
               </>
             ) : (
               <>
-                <b>Abhi koi job tracked nahi.</b>
+                <b>No jobs tracked yet.</b>
                 <p>
-                  Agent ka pehla run karein (<code>python main.py</code>) — jobs
-                  yahan live aa jayengi.
+                  Run the agent once (<code>python main.py</code>) — jobs show
+                  up here live.
                 </p>
               </>
             )}
@@ -370,11 +362,11 @@ export default function Jobs({ api, notify }) {
 
         {!loading && jobs.length > 0 && filtered.length === 0 && (
           <div className="feed-empty">
-            <b>Koi job filters se match nahi hui.</b>
+            <b>No jobs match these filters.</b>
             <p>
-              Search ya filters badlein —{' '}
+              Change the search or filters —{' '}
               <button className="link-btn" onClick={clearFilters}>
-                sab jobs dikhayein
+                show all jobs
               </button>
             </p>
           </div>
@@ -399,13 +391,6 @@ export default function Jobs({ api, notify }) {
                   )}
                   <div className="card-actions">
                     <StarButton on={saved.has(j.id)} onToggle={() => saved.toggle(j.id)} />
-                    <RemindButton
-                      kind="job"
-                      item={{ id: j.id, title: j.title, url: j.url }}
-                      hasPending={remindedIds.has(String(j.id))}
-                      busy={reminders.busy}
-                      onCreate={reminders.create}
-                    />
                   </div>
                 </div>
                 <h3>

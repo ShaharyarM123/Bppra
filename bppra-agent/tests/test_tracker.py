@@ -18,10 +18,10 @@ from requests import Response, Session
 import api_server
 import filters
 import main
-import reminders
+import alerts
 import storage
 import subscribers
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from notify import delivery, web_push
 from scraper import gov
 
@@ -77,7 +77,7 @@ class TrackerTests(unittest.TestCase):
             new, sent = main.process(self.cfg, [self.job(1), self.job(1), self.job(2)])
             self.assertEqual((2, 2), (len(new), sent))
             self.assertEqual(2, send.call_count)
-            self.assertIn("Quota verify karein", send.call_args.args[3])
+            self.assertIn("Verify quota", send.call_args.args[3])
             self.assertEqual(([], 0), main.process(self.cfg, [self.job(1), self.job(2)]))
             self.assertEqual(2, send.call_count)
 
@@ -109,7 +109,7 @@ class TrackerTests(unittest.TestCase):
             new, sent = main.process(cfg, [self.job(i) for i in range(9)])
             self.assertEqual((9, 1), (len(new), sent))
             desktop.assert_called_once()
-            self.assertIn("9 jobs: Quota verify karein", desktop.call_args.args[1])
+            self.assertIn("9 jobs: Verify quota", desktop.call_args.args[1])
             self.assertEqual([("ntfy", 1)], self.rows("SELECT channel, attempts FROM alert_outbox"))
             now.return_value = 1059
             self.assertEqual(([], 0), main.process(cfg, []))
@@ -138,7 +138,7 @@ class TrackerTests(unittest.TestCase):
         [summary] = latest["alerts"]
         self.assertEqual((3, summary["id"]), (latest["unread_count"], latest["latest_unread_id"]))
         self.assertEqual(9, len(summary["jobs"]))
-        self.assertIn("9 jobs: Quota verify karein", summary["body"])
+        self.assertIn("9 jobs: Verify quota", summary["body"])
         older = api_server.get_notifications(before=latest["next_before"])
         self.assertEqual(2, len(older["alerts"]))
         self.assertIsNone(older["next_before"])
@@ -228,7 +228,7 @@ class TrackerTests(unittest.TestCase):
         self.assertFalse(options["allow_redirects"])
         self.assertEqual("aes128gcm", options["headers"]["content-encoding"])
         self.assertIn("vapid t=", options["headers"]["authorization"])
-        self.assertNotIn(b"Quota verify karein", options["data"])
+        self.assertNotIn(b"Verify quota", options["data"])
         send_request("/push/unsubscribe", sub)
         self.assertEqual([], self.rows("SELECT id FROM push_subscriptions"))
 
@@ -246,96 +246,109 @@ class TrackerTests(unittest.TestCase):
             self.assertIsNone(item["contact_email"])
 
 
-class ReminderTests(unittest.TestCase):
+class AlertTests(unittest.TestCase):
     def setUp(self):
         temp = self.enterContext(tempfile.TemporaryDirectory())
         self.enterContext(patch.object(storage, "DB_PATH", Path(temp) / "jobs.db"))
         storage.initialize()
         self.cfg = {"notifications": {"email": {
             "enabled": True, "username": "", "password": ""}}}
-        self.desktop = self.enterContext(
-            patch.object(reminders, "send_desktop", return_value=True))
 
-    def test_create_pending_future_then_cancel(self):
-        with self.assertRaises(ValueError):
-            reminders.create(
-                {"kind": "job", "title": "Too far",
-                 "remind_at": "2099-01-01T09:00:00+00:00"},
-                self.cfg,
-            )
-        reminder, delivery = reminders.create(
-            {"kind": "job", "item_id": "j-1", "title": "Apply by Friday",
-             "url": "https://example.com/1", "note": "call HR",
-             "remind_at": (datetime.now(timezone.utc)
-                           + timedelta(days=3)).isoformat(timespec="seconds")},
-            self.cfg,
-        )
-        self.assertEqual("pending", reminder["status"])
-        self.assertIsNone(delivery)
-        self.assertEqual([reminder["id"]],
-                         [r["id"] for r in reminders.list_reminders("job")])
-        self.assertTrue(reminders.cancel(reminder["id"]))
-        self.assertFalse(reminders.cancel(reminder["id"]))
-        self.assertEqual("cancelled",
-                         reminders.list_reminders()[0]["status"])
-
-    def test_send_now_uses_desktop_fallback_when_smtp_empty(self):
-        reminder, delivery = reminders.create(
-            {"kind": "notice", "title": "Tender closing today",
-             "url": "https://example.com/n", "send_now": True},
-            self.cfg,
-        )
-        self.assertEqual("sent", reminder["status"])
-        self.assertEqual("desktop", reminder["channel"])
-        self.assertTrue(delivery["ok"])
-        self.desktop.assert_called_once()
-        # dobara fire nahi hoga
-        self.assertIsNone(reminders.fire_one(reminder["id"], self.cfg))
-        self.assertEqual([], reminders.fire_due(self.cfg))
-
-    def test_fire_due_delivers_only_past_and_pending(self):
-        soon, _ = reminders.create(
-            {"kind": "job", "title": "Due soon",
-             "remind_at": (datetime.now(timezone.utc)
-                           + timedelta(hours=1)).isoformat(timespec="seconds")},
-            self.cfg,
-        )
-        with storage.connect() as conn:
-            conn.execute(
-                "UPDATE reminders SET remind_at=? WHERE id=?",
-                (reminders._fmt(datetime.now(timezone.utc)
-                                - timedelta(minutes=1)),
-                 soon["id"]),
-            )
-        fired = reminders.fire_due(self.cfg)
-        self.assertEqual([soon["id"]], [rid for rid, _ in fired])
-        self.assertEqual("sent", reminders.get(soon["id"])["status"])
-        self.assertEqual([], reminders.fire_due(self.cfg))
-
-    def test_validation_errors(self):
-        for payload in (
-            {"kind": "other", "title": "x"},
-            {"kind": "job", "title": ""},
-            {"kind": "job", "title": "x", "remind_at": "not-a-date"},
-        ):
+    def test_create_validate_and_separate_kinds(self):
+        for payload in ({"kind": "other", "keywords": "x"},
+                        {"kind": "job", "keywords": "  ", "filter": ""},
+                        {"kind": "notice", "keywords": "ab" * 200}):
             with self.subTest(payload=payload):
                 with self.assertRaises(ValueError):
-                    reminders.create(payload, self.cfg)
+                    alerts.create(payload)
+        job_rule = alerts.create({"kind": "job", "keywords": "software, developer"})
+        notice_rule = alerts.create(
+            {"kind": "notice", "keywords": "solar", "filter": "Tenders"})
+        self.assertEqual([job_rule["id"]],
+                         [r["id"] for r in alerts.list_rules("job")])
+        self.assertEqual([notice_rule["id"]],
+                         [r["id"] for r in alerts.list_rules("notice")])
         with self.assertRaises(ValueError):
-            reminders.list_reminders("other")
+            alerts.list_rules("other")
+
+    def test_match_keywords_or_filter(self):
+        rule = {"kind": "job", "keywords": "software engineer, developer",
+                "filter": ""}
+        self.assertTrue(alerts.matches(
+            {"title": "Software Engineer (BS-17)", "category": "IT & Computer",
+             "source": "FPSC"}, rule))
+        self.assertFalse(alerts.matches({"title": "Medical Officer"}, rule))
+        notice_rule = {"kind": "notice", "keywords": "", "filter": "Tenders"}
+        self.assertTrue(alerts.matches(
+            {"title": "x", "section": "Tenders"}, notice_rule))
+        self.assertFalse(alerts.matches(
+            {"title": "x", "section": "EOI"}, notice_rule))
+
+    def test_check_jobs_sends_once_and_logs(self):
+        rule = alerts.create({"kind": "job", "keywords": "engineer"})
+        job = {"title": "Civil Engineer", "source": "PPSC",
+               "category": "Engineering", "url": "https://x/1",
+               "first_seen": datetime.now(timezone.utc)
+               .isoformat(timespec="seconds")}
+        with patch.object(alerts.emailer, "configured", return_value=True), \
+             patch.object(alerts.emailer, "send",
+                          return_value=(True, "email sent")) as send:
+            first = alerts.check_jobs(self.cfg, [job])
+            second = alerts.check_jobs(self.cfg, [job])
+        self.assertEqual({"sent": 1, "matched": 1}, first)
+        self.assertEqual({"sent": 0, "matched": 0}, second)  # dobara nahi
+        self.assertEqual(1, send.call_count)
+        log = alerts.recent_log("job")
+        self.assertEqual("sent", log[0]["status"])
+        self.assertEqual(rule["id"], log[0]["rule_id"])
+        self.assertEqual(1, alerts.list_rules("job")[0]["matches"])
+
+    def test_check_jobs_skips_old_items_and_smtp_off(self):
+        alerts.create({"kind": "job", "keywords": "engineer"})
+        old = {"title": "Old Engineer", "url": "https://x/old",
+               "first_seen": "2020-01-01T00:00:00+00:00"}
+        with patch.object(alerts.emailer, "configured", return_value=False):
+            result = alerts.check_jobs(self.cfg, [old])
+        self.assertEqual({"sent": 0, "matched": 0}, result)  # rule se pehle ka
+        fresh = {"title": "New Engineer", "url": "https://x/new",
+                 "first_seen": datetime.now(timezone.utc)
+                 .isoformat(timespec="seconds")}
+        with patch.object(alerts.emailer, "configured", return_value=False):
+            result = alerts.check_jobs(self.cfg, [fresh])
+        self.assertEqual(1, result["matched"])
+        self.assertEqual("skipped", alerts.recent_log("job")[0]["status"])
+
+    def test_check_notices_only_fresh_posts(self):
+        alerts.create({"kind": "notice", "keywords": "solar"})
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        payload = {"generated_at": now, "posts": [
+            {"title": "Solar panels tender", "section": "Tenders",
+             "url": "https://n/1", "first_seen": now},
+            {"title": "Old solar tender", "section": "Tenders",
+             "url": "https://n/2", "first_seen": "2020-01-01T00:00:00+00:00"},
+            {"title": "Water supply tender", "section": "Tenders",
+             "url": "https://n/3", "first_seen": now},
+        ]}
+        with patch.object(alerts.emailer, "configured", return_value=True), \
+             patch.object(alerts.emailer, "send",
+                          return_value=(True, "ok")) as send:
+            result = alerts.check_notices(self.cfg, payload)
+        self.assertEqual({"sent": 1, "matched": 1}, result)
+        self.assertEqual(1, send.call_count)
+        self.assertIn("https://n/1", send.call_args.args[2])
 
     def test_api_endpoints_roundtrip(self):
-        created = api_server.reminders.create(
-            {"kind": "job", "title": "API reminder",
-             "remind_at": (datetime.now(timezone.utc)
-                           + timedelta(days=1)).isoformat(timespec="seconds")},
-            self.cfg,
-        )[0]
-        listing = api_server.get_reminders("job")
+        with patch.object(api_server, "load_config", return_value={}), \
+             patch.object(api_server.emailer, "configured",
+                          return_value=False):
+            created = api_server.alerts.create(
+                {"kind": "job", "keywords": "developer"})
+            listing = api_server.get_alerts("job")
         self.assertEqual(1, listing["count"])
-        self.assertEqual(created["id"], listing["reminders"][0]["id"])
+        self.assertEqual(created["id"], listing["rules"][0]["id"])
         self.assertFalse(listing["email_configured"])
-        self.assertTrue(reminders.cancel(created["id"]))
+        self.assertTrue(alerts.delete(created["id"]))
+        self.assertFalse(alerts.delete(created["id"]))
 
 
 class SubscriberTests(unittest.TestCase):
@@ -345,6 +358,9 @@ class SubscriberTests(unittest.TestCase):
         storage.initialize()
         self.cfg = {"notifications": {"email": {
             "enabled": True, "username": "me@gmail.com", "password": "x"}}}
+        # Local .env se SMTP configured ho sakta hai — tests real email na bhejen.
+        self.enterContext(patch.object(subscribers.emailer, "configured",
+                                       return_value=False))
 
     def test_subscribe_validates_normalizes_and_dedupes(self):
         with self.assertRaises(ValueError):
@@ -378,12 +394,12 @@ class SubscriberTests(unittest.TestCase):
         self.assertEqual(1, send.call_count)
         self.assertEqual("one@x.com", send.call_args.kwargs["to"])
         body = send.call_args.args[2]
-        self.assertIn("Nayi jobs mili: 15", body)
+        self.assertIn("New jobs found: 15", body)
         self.assertIn("Job 0", body)
         self.assertNotIn("Job 10", body)  # digest cap = 10
 
     def test_digest_skips_without_smtp_or_jobs(self):
-        self.assertEqual((0, 0, "koi nayi job nahi"),
+        self.assertEqual((0, 0, "no new jobs"),
                          subscribers.send_digest(self.cfg, []))
         subscribers.subscribe({"email": "a@b.com"}, self.cfg)
         with patch.object(subscribers.emailer, "configured", return_value=False):

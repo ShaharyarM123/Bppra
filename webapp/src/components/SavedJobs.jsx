@@ -128,10 +128,10 @@ export default function SavedJobs({ jobs, newIds = new Set(), saved }) {
     return (
       <div className="saved-jobs">
         <div className="feed-empty">
-          <b>Abhi koi job save nahi hui.</b>
+          <b>No saved jobs yet.</b>
           <p>
-            Jobs list me card ke upar <b>☆</b> dabayein — wahi job yahan
-            <b> Saved</b> me aa jayegi.
+            Press <b>☆</b> on a card in the Jobs list — it shows up here
+            under <b>Saved</b>.
           </p>
         </div>
       </div>
@@ -141,8 +141,8 @@ export default function SavedJobs({ jobs, newIds = new Set(), saved }) {
   return (
     <div className="saved-jobs">
       <p className="saved-note">
-        ⭐ <b>{jobs.length}</b> {jobs.length === 1 ? 'job' : 'jobs'} save ki gayi —
-        sirf is panel ke star ki hui. Dropdown se filter karein, scroll ki zaroorat nahi.
+        ⭐ <b>{jobs.length}</b> {jobs.length === 1 ? 'job' : 'jobs'} saved —
+        starred from this panel only. Filter with the dropdown, no scrolling needed.
       </p>
 
       <div className="filter-bar" role="search">
@@ -194,10 +194,10 @@ export default function SavedJobs({ jobs, newIds = new Set(), saved }) {
 
       {filtered.length === 0 && (
         <div className="feed-empty">
-          <b>Koi saved job filters se match nahi hui.</b>
+          <b>No saved jobs match these filters.</b>
           <p>
-            Dropdown badlein —{' '}
-            <button className="link-btn" onClick={clearFilters}>sab saved jobs dikhayein</button>
+            Change the dropdown —{' '}
+            <button className="link-btn" onClick={clearFilters}>show all saved jobs</button>
           </p>
         </div>
       )}

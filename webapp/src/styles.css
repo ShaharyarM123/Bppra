@@ -819,94 +819,47 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; scroll-margin-top: 76px }
 }
 .live-job .star-btn { margin-left: 0 }
 
-/* remind-me-later (⏰) — card actions + popover (card overflow se bahar ke liye fixed) */
+/* card actions (star) + alert list rows */
 .card-actions {
   margin-left: auto; flex: 0 0 auto;
   display: flex; align-items: center; gap: .4rem;
 }
 .card-actions .star-btn { margin-left: 0 }
-.remind-btn {
-  position: relative;
-  flex: 0 0 auto;
-  width: 30px; height: 30px;
-  display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--hero-bg);
-  color: var(--text-2);
-  font-size: .92rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: transform .15s ease, background .15s ease, border-color .15s ease;
-}
-.remind-btn:hover { transform: scale(1.08); border-color: var(--text-2) }
-.remind-btn.on { background: rgba(66, 133, 244, .15); border-color: rgba(66, 133, 244, .5) }
-.remind-btn.on::after {
-  content: ""; position: absolute; right: -2px; bottom: -2px;
-  width: 9px; height: 9px; border-radius: 50%;
-  background: #22C55E; border: 1.5px solid var(--card);
-}
-.remind-pop {
-  position: fixed; z-index: 950;
-  width: 276px;
-  max-height: min(430px, calc(100vh - 24px));
-  overflow: auto;
-  background: var(--card);
-  border: 1px solid var(--border);
+
+/* 🔔 Alerts tab — create form + rows */
+.alert-pane { min-height: 40vh }
+.alert-create {
+  background: var(--card); border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .24);
-  padding: .85rem .9rem;
-  font-size: .86rem; color: var(--text-2);
+  padding: 1rem 1.1rem; margin-bottom: 1.1rem;
 }
-.remind-pop h4 {
-  margin: 0 0 .4rem;
-  font-size: .74rem; font-weight: 800;
-  letter-spacing: .08em; text-transform: uppercase;
-  color: var(--text);
-}
-.remind-pop-title {
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin-bottom: .6rem;
-  font-size: .8rem; font-weight: 600; color: var(--text);
-}
-.remind-quick { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-bottom: .55rem }
-.remind-quick button {
-  font: inherit; font-size: .79rem; font-weight: 600;
-  text-align: left;
-  padding: .4rem .55rem;
-  border: 1px solid var(--border); border-radius: 8px;
-  background: var(--hero-bg); color: var(--text);
-  cursor: pointer;
-  transition: border-color .15s ease, background .15s ease;
-}
-.remind-quick button:hover { border-color: var(--text-2) }
-.remind-quick button:disabled { opacity: .6; cursor: default }
-.remind-custom { display: flex; gap: .4rem; margin-bottom: .5rem }
-.remind-custom input,
-.remind-note {
-  font: inherit; font-size: .8rem;
-  padding: .38rem .5rem;
+.alert-create > b { display: block; color: var(--text); font-size: .98rem }
+.alert-create > p { margin: .35rem 0 .7rem; font-size: .87rem; color: var(--text-2); max-width: 640px }
+.alert-create-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center }
+.alert-create-row input {
+  flex: 1 1 260px; min-width: 0;
+  font: inherit; font-size: .88rem;
+  padding: .55rem .75rem;
   border: 1px solid var(--border); border-radius: 8px;
   background: var(--hero-bg); color: var(--text);
 }
-.remind-custom input { flex: 1; min-width: 0 }
-.remind-note { width: 100%; margin-bottom: .5rem }
-.remind-custom .remind-set {
-  font: inherit; font-size: .8rem; font-weight: 700;
-  padding: .38rem .8rem;
+.alert-create-row input:focus { outline: 2px solid color-mix(in srgb, var(--text) 35%, transparent); outline-offset: 1px }
+.alert-create-row .f-select { flex: 0 1 220px }
+.alert-create-row button {
+  font: inherit; font-size: .88rem; font-weight: 700;
+  padding: .55rem 1.1rem;
   border: 1px solid var(--btn); border-radius: 8px;
   background: var(--btn); color: var(--btn-text);
-  cursor: pointer;
+  cursor: pointer; white-space: nowrap;
 }
-.remind-result { margin: 0; font-size: .79rem; line-height: 1.5; color: var(--text-2) }
-.remind-result.ok { color: #17673e }
-.remind-result.err { color: #b45309 }
-:root[data-theme='dark'] .remind-result.ok { color: #6ee7b7 }
-:root[data-theme='dark'] .remind-result.err { color: #fbbf24 }
-
-/* ⏰ Reminders tab — list rows */
-.remind-pane { min-height: 40vh }
+.alert-create-row button:disabled { opacity: .6; cursor: default }
+.alert-msg { display: block; margin-top: .6rem; font-size: .82rem; line-height: 1.5 }
+.alert-msg.ok { color: #17673e }
+.alert-msg.err { color: #b45309 }
+:root[data-theme='dark'] .alert-msg.ok { color: #6ee7b7 }
+:root[data-theme='dark'] .alert-msg.err { color: #fbbf24 }
+.alert-log { margin-top: 1.4rem }
+.alert-log > b { display: block; margin-bottom: .6rem; color: var(--text); font-size: .95rem }
 .remind-list { display: grid; gap: .7rem }
 .remind-row {
   display: flex; align-items: center; flex-wrap: wrap; gap: .7rem;

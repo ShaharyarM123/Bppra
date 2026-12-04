@@ -31,10 +31,10 @@ def enqueue(conn, jobs, config, format_message):
     cap = max(1, int(config.get("max_per_run", 8)))
     if len(jobs) > cap:
         
-        unknown = sum(job["quota_note"] == "Quota verify karein" for job in jobs)
-        message = f"{len(jobs)} nayi jobs mili. Poori list HireLoom par dekhein."
+        unknown = sum(job["quota_note"] == "Verify quota" for job in jobs)
+        message = f"{len(jobs)} new jobs found. See the full list on HireLoom."
         if unknown:
-            message += f" {unknown} jobs: Quota verify karein."
+            message += f" {unknown} jobs: Verify quota."
         alerts = [(jobs, "HireLoom - Jobs Summary", message, message)]
     else:
         alerts = []

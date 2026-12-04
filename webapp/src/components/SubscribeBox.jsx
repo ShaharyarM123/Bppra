@@ -45,11 +45,11 @@ export default function SubscribeBox() {
       setMsg({
         ok: true,
         text: data.welcome_sent
-          ? '✓ Subscribed — confirm email inbox me check karein!'
-          : '✓ Saved — SMTP set hote hi alerts chalenge (.env.example).',
+          ? '✓ Subscribed — check your inbox for the confirmation email!'
+          : '✓ Saved — alerts start once SMTP is configured (.env.example).',
       })
     } catch (error) {
-      setMsg({ ok: false, text: error.message || 'Subscribe nahi ho saka' })
+      setMsg({ ok: false, text: error.message || 'Could not subscribe' })
     } finally {
       setBusy(false)
     }
@@ -66,9 +66,9 @@ export default function SubscribeBox() {
         // ignore
       }
       setSaved('')
-      setMsg({ ok: true, text: '✓ Unsubscribed — ab email nahi aayengi.' })
+      setMsg({ ok: true, text: '✓ Unsubscribed — no more emails will be sent.' })
     } catch (error) {
-      setMsg({ ok: false, text: error.message || 'Unsubscribe nahi ho saka' })
+      setMsg({ ok: false, text: error.message || 'Could not unsubscribe' })
     } finally {
       setBusy(false)
     }

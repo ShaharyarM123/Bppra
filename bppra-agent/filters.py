@@ -179,8 +179,8 @@ def eligible_for_balochistan(text: str, cfg_filters: dict) -> tuple:
     if status == "blocked":
         if f.get("balochistan_eligible_only", True):
             return False, "Other-province domicile only"
-        return True, "Domicile check karein"
+        return True, "Verify domicile"
     # unknown
     if f.get("notify_on_unknown_quota", True):
-        return True, "Quota verify karein"
+        return True, "Verify quota"
     return False, "Quota unknown"
