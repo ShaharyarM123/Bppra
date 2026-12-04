@@ -40,7 +40,9 @@ def _dotenv():
 def smtp_config(config):
     cfg = ((config.get("notifications") or {}).get("email")) or {}
     env = _dotenv()
-    username = os.environ.get("HIRELOOM_SMTP_USER") or cfg.get("username") or ""
+    username = (os.environ.get("HIRELOOM_SMTP_USER")
+                or env.get("HIRELOOM_SMTP_USER")
+                or cfg.get("username") or "")
     password = (os.environ.get("HIRELOOM_SMTP_PASSWORD")
                 or env.get("HIRELOOM_SMTP_PASSWORD")
                 or cfg.get("password") or "")
