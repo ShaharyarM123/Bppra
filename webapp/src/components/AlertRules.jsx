@@ -97,15 +97,6 @@ export default function AlertRules({ alerts, kind = 'job', options = [], optionL
             maxLength={300}
             aria-label="Alert keywords"
           />
-          <input
-            type="email"
-            className="alert-to"
-            placeholder="Send to (your email)"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            maxLength={254}
-            aria-label="Email address to receive this alert"
-          />
           {options.length > 0 && (
             <select
               className="f-select"
@@ -123,6 +114,18 @@ export default function AlertRules({ alerts, kind = 'job', options = [], optionL
             {busy ? '…' : '＋ Create alert'}
           </button>
         </div>
+        <label className="alert-to-row">
+          <span>Send to</span>
+          <input
+            type="email"
+            className="alert-to"
+            placeholder="your email (leave empty for the site address above)"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            maxLength={254}
+            aria-label="Email address to receive this alert"
+          />
+        </label>
         {msg && (
           <span className={`alert-msg${msg.ok ? ' ok' : ' err'}`} aria-live="polite">
             {msg.text}

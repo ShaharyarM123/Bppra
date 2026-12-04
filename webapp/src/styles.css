@@ -844,7 +844,22 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; scroll-margin-top: 76px }
   background: var(--hero-bg); color: var(--text);
 }
 .alert-create-row input:focus { outline: 2px solid color-mix(in srgb, var(--text) 35%, transparent); outline-offset: 1px }
-.alert-create-row .alert-to { flex: 0 1 230px }
+.alert-to-row {
+  display: flex; align-items: center; gap: .6rem;
+  margin-top: .65rem; flex-wrap: wrap;
+}
+.alert-to-row > span {
+  font-size: .82rem; font-weight: 700; color: var(--text);
+  flex: 0 0 auto;
+}
+.alert-to-row .alert-to {
+  flex: 1 1 300px; max-width: 460px; min-width: 0;
+  font: inherit; font-size: .88rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--hero-bg); color: var(--text);
+}
+.alert-to-row .alert-to:focus { outline: 2px solid color-mix(in srgb, var(--text) 35%, transparent); outline-offset: 1px }
 .alert-create-row .f-select { flex: 0 1 220px }
 .alert-create-row button {
   font: inherit; font-size: .88rem; font-weight: 700;
