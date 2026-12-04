@@ -38,7 +38,7 @@ Vite proxies `/api` to `http://127.0.0.1:8787`, so the API server must be runnin
 - `/jobs/` — government jobs, search + source + category filter (Software / IT included)
 - `/notices/` — BPPRA Tenders, EOI, RFP, PreQualification — definition for every link plus direct document URLs
 - `/live-scraping/` — agent console, start button and live discovered job cards
-- **🔔 Alerts tab** in the Jobs and Notices panels — create keyword rules (e.g. `software engineer, developer`); the moment the agent scrapes a matching new job/notice, an email goes out. Jobs and Notices keep **separate** rules.
+- **🔔 Alerts tab** in the Jobs and Notices panels — create keyword rules (e.g. `software engineer, developer`); the moment the agent scrapes a matching new job/notice, an email goes out. Optional **Send to** field chooses the recipient (defaults to the site address). Jobs and Notices keep **separate** rules.
 - Footer **📧 Job alerts on email** subscription box — a visitor enters their email and gets a digest on every new-jobs run (sent from your Gmail). Unsubscribe in one click.
 
 ## Gmail setup for alerts & email

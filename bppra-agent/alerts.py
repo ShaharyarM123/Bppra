@@ -27,7 +27,7 @@ def _parse_iso(value):
 
 
 def _rule_dict(row):
-    keys = ("id", "kind", "keywords", "filter", "enabled", "matches",
+    keys = ("id", "kind", "keywords", "filter", "email", "enabled", "matches",
             "created_at", "last_match_at")
     return dict(zip(keys, row))
 
@@ -38,7 +38,7 @@ def _log_dict(row):
     return dict(zip(keys, row))
 
 
-RULE_COLS = ("id, kind, keywords, filter, enabled, matches,"
+RULE_COLS = ("id, kind, keywords, filter, email, enabled, matches,"
              " created_at, last_match_at")
 LOG_COLS = "id, rule_id, kind, title, url, matched, status, message, created_at"
 
@@ -77,15 +77,18 @@ def create(payload):
         raise ValueError("kind must be job or notice")
     keywords = str(payload.get("keywords") or "").strip()
     filter_value = str(payload.get("filter") or "").strip()
+    recipient = str(payload.get("email") or "").strip().lower()
     if not keywords and not filter_value:
         raise ValueError("add at least one keyword or pick a category/section")
     if len(keywords) > 300 or len(filter_value) > 80:
         raise ValueError("keywords/filter too long")
+    if recipient and not emailer.valid_email(recipient):
+        raise ValueError("invalid recipient email")
     with storage.connect() as conn:
         cur = conn.execute(
-            "INSERT INTO alert_rules (kind, keywords, filter, created_at)"
-            " VALUES (?,?,?,?)",
-            (kind, keywords, filter_value, _now()),
+            "INSERT INTO alert_rules (kind, keywords, filter, email,"
+            " created_at) VALUES (?,?,?,?,?)",
+            (kind, keywords, filter_value, recipient, _now()),
         )
         rid = cur.lastrowid
         row = conn.execute(
@@ -214,7 +217,9 @@ def _send(rule, item, matched, config):
         lines.append(f"Link: {url}")
     lines += ["", "Manage alerts: site -> Alerts tab (this panel).",
               "", "— HireLoom Agent"]
-    ok, message = emailer.send(cfg, subject, "\n".join(lines))
+    # Rule me apni email di ho to us par, warna configured default.
+    recipient = (rule.get("email") or "").strip() or None
+    ok, message = emailer.send(cfg, subject, "\n".join(lines), to=recipient)
     if ok:
         _log(rule, item, matched, "sent", message)
         return "sent"

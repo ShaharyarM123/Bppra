@@ -69,6 +69,7 @@ CREATE TABLE IF NOT EXISTS alert_rules (
     kind TEXT NOT NULL,
     keywords TEXT NOT NULL DEFAULT '',
     filter TEXT NOT NULL DEFAULT '',
+    email TEXT NOT NULL DEFAULT '',
     enabled INTEGER NOT NULL DEFAULT 1,
     matches INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL,
@@ -115,6 +116,10 @@ def initialize():
         conn.execute("BEGIN IMMEDIATE")
         # Purana per-item reminders feature hata diya (ab alert rules).
         conn.execute("DROP TABLE IF EXISTS reminders")
+        rule_cols = {row[1] for row in conn.execute("PRAGMA table_info(alert_rules)")}
+        if rule_cols and "email" not in rule_cols:
+            conn.execute("ALTER TABLE alert_rules ADD COLUMN email"
+                         " TEXT NOT NULL DEFAULT ''")
         cols = {row[1] for row in conn.execute("PRAGMA table_info(jobs)")}
         if "contact_email" not in cols:
             conn.execute("ALTER TABLE jobs ADD COLUMN contact_email TEXT")

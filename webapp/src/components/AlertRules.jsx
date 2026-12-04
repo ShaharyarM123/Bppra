@@ -21,6 +21,7 @@ export default function AlertRules({ alerts, kind = 'job', options = [], optionL
   const { rules, log, meta, error, loading, busy, create, remove } = alerts
   const [keywords, setKeywords] = useState('')
   const [filter, setFilter] = useState('')
+  const [email, setEmail] = useState('')
   const [msg, setMsg] = useState(null) // { ok, text }
 
   const what = kind === 'notice' ? 'notice' : 'job'
@@ -35,12 +36,13 @@ export default function AlertRules({ alerts, kind = 'job', options = [], optionL
     }
     setMsg(null)
     try {
-      await create({ keywords: kw, filter })
+      await create({ keywords: kw, filter, email: email.trim() })
       setKeywords('')
       setFilter('')
+      setEmail('')
       setMsg({
         ok: true,
-        text: `✓ Alert active — you will be emailed whenever a new ${what} matches.`,
+        text: `✓ Alert active — emails go to ${email.trim() || 'the site address in the banner'} whenever a new ${what} matches.`,
       })
     } catch (problem) {
       setMsg({ ok: false, text: problem.message || 'Could not create the alert' })
@@ -81,7 +83,8 @@ export default function AlertRules({ alerts, kind = 'job', options = [], optionL
         <b>🔔 New alert for {plural}</b>
         <p>
           The agent checks every run — when a new {what} matches your keywords,
-          an email lands in your inbox.
+          an email is sent to the address below (leave empty to use the site
+          address shown in the banner).
         </p>
         <div className="alert-create-row">
           <input
@@ -93,6 +96,15 @@ export default function AlertRules({ alerts, kind = 'job', options = [], optionL
             onChange={(e) => setKeywords(e.target.value)}
             maxLength={300}
             aria-label="Alert keywords"
+          />
+          <input
+            type="email"
+            className="alert-to"
+            placeholder="Send to (your email)"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            maxLength={254}
+            aria-label="Email address to receive this alert"
           />
           {options.length > 0 && (
             <select
@@ -143,7 +155,8 @@ export default function AlertRules({ alerts, kind = 'job', options = [], optionL
                 <span className="remind-when">
                   {r.filter ? `Only: ${r.filter} ` : ''}
                   {r.filter ? '· ' : ''}
-                  {r.matches} email{r.matches === 1 ? '' : 's'} sent
+                  📧 {r.email || 'site default'} · {r.matches} email
+                  {r.matches === 1 ? '' : 's'} sent
                   {r.last_match_at ? ` · last ${fmtWhen(r.last_match_at)}` : ' · never matched yet'}
                 </span>
               </div>

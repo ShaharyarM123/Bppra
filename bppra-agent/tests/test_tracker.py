@@ -284,6 +284,22 @@ class AlertTests(unittest.TestCase):
         self.assertFalse(alerts.matches(
             {"title": "x", "section": "EOI"}, notice_rule))
 
+    def test_rule_email_override(self):
+        rule = alerts.create({"kind": "job", "keywords": "engineer",
+                              "email": " Friend@Example.COM "})
+        self.assertEqual("friend@example.com", rule["email"])
+        with self.assertRaises(ValueError):
+            alerts.create({"kind": "job", "keywords": "x", "email": "nope"})
+        job = {"title": "Engineer", "url": "https://x/e",
+               "first_seen": datetime.now(timezone.utc)
+               .isoformat(timespec="seconds")}
+        with patch.object(alerts.emailer, "configured", return_value=True), \
+             patch.object(alerts.emailer, "send",
+                          return_value=(True, "ok")) as send:
+            alerts.check_jobs(self.cfg, [job])
+        # Rule ki apni email hi recipient bani
+        self.assertEqual("friend@example.com", send.call_args.kwargs["to"])
+
     def test_check_jobs_sends_once_and_logs(self):
         rule = alerts.create({"kind": "job", "keywords": "engineer"})
         job = {"title": "Civil Engineer", "source": "PPSC",

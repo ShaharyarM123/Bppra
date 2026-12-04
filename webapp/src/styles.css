@@ -844,6 +844,7 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; scroll-margin-top: 76px }
   background: var(--hero-bg); color: var(--text);
 }
 .alert-create-row input:focus { outline: 2px solid color-mix(in srgb, var(--text) 35%, transparent); outline-offset: 1px }
+.alert-create-row .alert-to { flex: 0 1 230px }
 .alert-create-row .f-select { flex: 0 1 220px }
 .alert-create-row button {
   font: inherit; font-size: .88rem; font-weight: 700;
