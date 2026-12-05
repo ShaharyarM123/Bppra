@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 import alerts
+import verify
 import storage
 import subscribers
 from main import load_config
@@ -286,7 +287,8 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as error:  # noqa: BLE001
                 self._send(503, {"ok": False, "error": str(error)})
             return
-        if path in ("/alerts", "/alerts/delete", "/subscribe", "/unsubscribe"):
+        if path in ("/alerts", "/alerts/delete", "/alerts/verify/send",
+                    "/alerts/verify/check", "/subscribe", "/unsubscribe"):
             try:
                 length = int(self.headers.get("Content-Length", 0))
                 if not (0 < length <= 4096) or self.headers.get_content_type() != "application/json":
@@ -296,7 +298,13 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(payload, dict):
                     raise ValueError("Expected a JSON object")
                 config = load_config()
-                if path == "/alerts":
+                if path == "/alerts/verify/send":
+                    self._send(200, verify.request_code(
+                        config, payload.get("email")))
+                elif path == "/alerts/verify/check":
+                    self._send(200, verify.confirm(
+                        payload.get("email"), payload.get("code")))
+                elif path == "/alerts":
                     rule = alerts.create(payload)
                     self._send(200, {"ok": True, "rule": rule})
                 elif path == "/subscribe":
@@ -308,7 +316,24 @@ class Handler(BaseHTTPRequestHandler):
                     rid = payload.get("id")
                     if not isinstance(rid, int):
                         raise ValueError("id (integer) required")
+                    # Delete se pehle rule ka email yaad rakho — agar uska
+                    # koi aur rule nahi bacha to email bhi DB se forget ho.
+                    with storage.connect() as conn:
+                        row = conn.execute(
+                            "SELECT email FROM alert_rules WHERE id=?",
+                            (rid,),
+                        ).fetchone()
                     if alerts.delete(rid):
+                        email = str((row[0] if row else "") or "").strip()
+                        if email:
+                            with storage.connect() as conn:
+                                still = conn.execute(
+                                    "SELECT 1 FROM alert_rules"
+                                    " WHERE email=? LIMIT 1",
+                                    (email.lower(),),
+                                ).fetchone()
+                            if not still:
+                                verify.forget(email)
                         self._send(200, {"ok": True})
                     else:
                         self._send(409, {"ok": False,

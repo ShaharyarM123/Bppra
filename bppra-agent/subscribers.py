@@ -9,6 +9,7 @@ Flow:
 from datetime import datetime, timezone
 
 import storage
+import verify
 from notify import emailer
 
 DEFAULT_DIGEST_LIMIT = 50
@@ -49,11 +50,11 @@ def active_emails(limit=DEFAULT_DIGEST_LIMIT):
 def subscribe(payload, config):
     """Naya subscriber (dobara subscribe = wapas active).
 
+    Email verify kiye bina subscription nahi hota (6-digit code step).
     Returns dict: {ok, subscriber, message, welcome_sent, email_configured}
     """
     email = str(payload.get("email") or "").strip().lower()
-    if not emailer.valid_email(email):
-        raise ValueError("invalid email address format")
+    verify.require(email, payload.get("email_token"), "subscription")
     source = str(payload.get("source") or "site")[:60]
     now = _now()
     with storage.connect() as conn:
@@ -102,16 +103,20 @@ def subscribe(payload, config):
 
 
 def unsubscribe(payload):
-    """active -> unsubscribed. Returns True agar badla."""
+    """Subscriber ka email poori DB se hatao (row + verification record).
+
+    Wapas aana ho to dobara 6-digit code verify karna parega.
+    Returns True agar mila.
+    """
     email = str(payload.get("email") or "").strip().lower()
     if not emailer.valid_email(email):
         raise ValueError("invalid email address format")
     with storage.connect() as conn:
         done = conn.execute(
-            "UPDATE subscribers SET status='unsubscribed', unsubscribed_at=?"
-            " WHERE email=? AND status='active'",
-            (_now(), email),
+            "DELETE FROM subscribers WHERE email=?",
+            (email,),
         ).rowcount
+    verify.forget(email)
     return done == 1
 
 

@@ -95,6 +95,16 @@ CREATE TABLE IF NOT EXISTS subscribers (
     created_at TEXT NOT NULL,
     unsubscribed_at TEXT
 );
+CREATE TABLE IF NOT EXISTS email_verifications (
+    email TEXT PRIMARY KEY,
+    code TEXT NOT NULL DEFAULT '',
+    expires_at TEXT,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    last_sent_at TEXT,
+    token TEXT NOT NULL DEFAULT '',
+    verified_at TEXT,
+    created_at TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS alerts_due ON alert_outbox(due_at, lease_until);
 """
 

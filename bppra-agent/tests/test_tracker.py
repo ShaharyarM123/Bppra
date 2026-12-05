@@ -21,9 +21,24 @@ import main
 import alerts
 import storage
 import subscribers
-from datetime import datetime, timezone
+import verify
+from datetime import datetime, timedelta, timezone
 from notify import delivery, web_push
 from scraper import gov
+
+
+def _verified_token(email, config=None):
+    """Email verify karke token — code email ki jagah DB se padha jata hai."""
+    config = config or {"notifications": {}}
+    with patch.object(verify.emailer, "configured", return_value=True), \
+         patch.object(verify.emailer, "send", return_value=(True, "ok")):
+        verify.request_code(config, email)
+        with storage.connect() as conn:
+            row = conn.execute(
+                "SELECT code FROM email_verifications WHERE email=?",
+                (str(email).strip().lower(),),
+            ).fetchone()
+    return verify.confirm(email, row[0])["token"]
 
 
 class TrackerTests(unittest.TestCase):
@@ -253,16 +268,35 @@ class AlertTests(unittest.TestCase):
         storage.initialize()
         self.cfg = {"notifications": {"email": {
             "enabled": True, "username": "", "password": ""}}}
+        self._tokens = {}
+
+    def _token(self, email="alerts@example.com"):
+        """Verified email ka token (dobara verify nahi karna padta)."""
+        cached = self._tokens.get(email)
+        if cached and verify.is_verified(email, cached):
+            return cached
+        token = _verified_token(email, self.cfg)
+        self._tokens[email] = token
+        return token
+
+    def _rule(self, payload, email="alerts@example.com"):
+        """Email verified karke rule create (verification zaroori hai)."""
+        return alerts.create({**payload, "email": email,
+                              "email_token": self._token(email)})
 
     def test_create_validate_and_separate_kinds(self):
         for payload in ({"kind": "other", "keywords": "x"},
                         {"kind": "job", "keywords": "  ", "filter": ""},
-                        {"kind": "notice", "keywords": "ab" * 200}):
+                        {"kind": "notice", "keywords": "ab" * 200},
+                        # bina email/verify ke rule nahi banta
+                        {"kind": "job", "keywords": "x"},
+                        {"kind": "job", "keywords": "x",
+                         "email": "someone@example.com"}):
             with self.subTest(payload=payload):
                 with self.assertRaises(ValueError):
                     alerts.create(payload)
-        job_rule = alerts.create({"kind": "job", "keywords": "software, developer"})
-        notice_rule = alerts.create(
+        job_rule = self._rule({"kind": "job", "keywords": "software, developer"})
+        notice_rule = self._rule(
             {"kind": "notice", "keywords": "solar", "filter": "Tenders"})
         self.assertEqual([job_rule["id"]],
                          [r["id"] for r in alerts.list_rules("job")])
@@ -285,11 +319,12 @@ class AlertTests(unittest.TestCase):
             {"title": "x", "section": "EOI"}, notice_rule))
 
     def test_rule_email_override(self):
-        rule = alerts.create({"kind": "job", "keywords": "engineer",
-                              "email": " Friend@Example.COM "})
+        rule = self._rule({"kind": "job", "keywords": "engineer"},
+                          email=" Friend@Example.COM ")
         self.assertEqual("friend@example.com", rule["email"])
         with self.assertRaises(ValueError):
-            alerts.create({"kind": "job", "keywords": "x", "email": "nope"})
+            alerts.create({"kind": "job", "keywords": "x", "email": "nope",
+                           "email_token": "whatever"})
         job = {"title": "Engineer", "url": "https://x/e",
                "first_seen": datetime.now(timezone.utc)
                .isoformat(timespec="seconds")}
@@ -301,7 +336,7 @@ class AlertTests(unittest.TestCase):
         self.assertEqual("friend@example.com", send.call_args.kwargs["to"])
 
     def test_check_jobs_sends_once_and_logs(self):
-        rule = alerts.create({"kind": "job", "keywords": "engineer"})
+        rule = self._rule({"kind": "job", "keywords": "engineer"})
         job = {"title": "Civil Engineer", "source": "PPSC",
                "category": "Engineering", "url": "https://x/1",
                "first_seen": datetime.now(timezone.utc)
@@ -320,7 +355,7 @@ class AlertTests(unittest.TestCase):
         self.assertEqual(1, alerts.list_rules("job")[0]["matches"])
 
     def test_check_jobs_skips_old_items_and_smtp_off(self):
-        alerts.create({"kind": "job", "keywords": "engineer"})
+        self._rule({"kind": "job", "keywords": "engineer"})
         old = {"title": "Old Engineer", "url": "https://x/old",
                "first_seen": "2020-01-01T00:00:00+00:00"}
         with patch.object(alerts.emailer, "configured", return_value=False):
@@ -335,7 +370,7 @@ class AlertTests(unittest.TestCase):
         self.assertEqual("skipped", alerts.recent_log("job")[0]["status"])
 
     def test_check_notices_only_fresh_posts(self):
-        alerts.create({"kind": "notice", "keywords": "solar"})
+        self._rule({"kind": "notice", "keywords": "solar"})
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         payload = {"generated_at": now, "posts": [
             {"title": "Solar panels tender", "section": "Tenders",
@@ -358,13 +393,96 @@ class AlertTests(unittest.TestCase):
              patch.object(api_server.emailer, "configured",
                           return_value=False):
             created = api_server.alerts.create(
-                {"kind": "job", "keywords": "developer"})
+                {"kind": "job", "keywords": "developer",
+                 "email": "alerts@example.com",
+                 "email_token": self._token("alerts@example.com")})
             listing = api_server.get_alerts("job")
         self.assertEqual(1, listing["count"])
         self.assertEqual(created["id"], listing["rules"][0]["id"])
         self.assertFalse(listing["email_configured"])
         self.assertTrue(alerts.delete(created["id"]))
         self.assertFalse(alerts.delete(created["id"]))
+
+
+class VerifyTests(unittest.TestCase):
+    """1-minute verification code — rules/subscription ka gate."""
+
+    def setUp(self):
+        temp = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.object(storage, "DB_PATH", Path(temp) / "jobs.db"))
+        storage.initialize()
+        self.cfg = {"notifications": {"email": {
+            "enabled": True, "username": "me@gmail.com", "password": "x"}}}
+        self.enterContext(patch.object(verify.emailer, "configured",
+                                       return_value=True))
+        self.enterContext(patch.object(verify.emailer, "send",
+                                       return_value=(True, "ok")))
+
+    def _request(self, email="ali@example.com"):
+        result = verify.request_code(self.cfg, email)
+        with storage.connect() as conn:
+            row = conn.execute(
+                "SELECT code, expires_at FROM email_verifications"
+                " WHERE email=?",
+                (email.lower(),),
+            ).fetchone()
+        return result, row
+
+    def test_request_and_confirm(self):
+        result, row = self._request()
+        self.assertTrue(result["ok"])
+        self.assertEqual(60, result["expires_in"])  # sirf 1 minute
+        self.assertTrue(row[0].isdigit() and len(row[0]) == 6)
+        with self.assertRaises(ValueError):
+            verify.confirm("ali@example.com", "000000")  # galat code
+        out = verify.confirm("ali@example.com", row[0])
+        self.assertTrue(out["ok"])
+        self.assertTrue(verify.is_verified("ali@example.com", out["token"]))
+        self.assertFalse(verify.is_verified("ali@example.com", "wrong-token"))
+        self.assertFalse(verify.is_verified("other@example.com", out["token"]))
+
+    def test_code_expires_after_one_minute(self):
+        _result, row = self._request()
+        with storage.connect() as conn:
+            conn.execute(
+                "UPDATE email_verifications SET expires_at=?"
+                " WHERE email='ali@example.com'",
+                ((datetime.now(timezone.utc) - timedelta(seconds=1))
+                 .isoformat(timespec="seconds"),),
+            )
+        with self.assertRaises(ValueError):
+            verify.confirm("ali@example.com", row[0])
+
+    def test_cooldown_and_attempt_limit(self):
+        result1, row1 = self._request()
+        # 60s cooldown ke andar dobara send nahi (email bombing rok)
+        result2, row2 = self._request()
+        self.assertFalse(result2["resent"])
+        self.assertEqual(row1[0], row2[0])  # purana code hi valid hai
+        self.assertEqual(60, result1["expires_in"])
+        # 5 galti attempts ke baad code band
+        for _ in range(5):
+            with self.assertRaises(ValueError):
+                verify.confirm("ali@example.com", "999999")
+        with self.assertRaises(ValueError):
+            verify.confirm("ali@example.com", row1[0])
+
+    def test_require_and_forget(self):
+        with self.assertRaises(ValueError):
+            verify.require("ali@example.com", None)  # bina verify
+        with self.assertRaises(ValueError):
+            verify.require("not-an-email", "token")
+        token = _verified_token("ali@example.com", self.cfg)
+        verify.require(" Ali@Example.com ", token)  # case-insensitive
+        self.assertTrue(verify.forget("ali@example.com"))
+        with self.assertRaises(ValueError):
+            verify.require("ali@example.com", token)  # forget ke baad
+
+    def test_invalid_email_rejected(self):
+        with self.assertRaises(ValueError):
+            verify.request_code(self.cfg, "nope")
+        with self.assertRaises(ValueError):
+            verify.confirm("nope", "123456")
 
 
 class SubscriberTests(unittest.TestCase):
@@ -377,30 +495,55 @@ class SubscriberTests(unittest.TestCase):
         # Local .env se SMTP configured ho sakta hai — tests real email na bhejen.
         self.enterContext(patch.object(subscribers.emailer, "configured",
                                        return_value=False))
+        self._tokens = {}
+
+    def _token(self, email):
+        """Verified email ka token — subscribe ke liye zaroori."""
+        cached = self._tokens.get(email)
+        if cached and verify.is_verified(email, cached):
+            return cached
+        token = _verified_token(email, self.cfg)
+        self._tokens[email] = token
+        return token
 
     def test_subscribe_validates_normalizes_and_dedupes(self):
         with self.assertRaises(ValueError):
             subscribers.subscribe({"email": "not-an-email"}, self.cfg)
+        # Bina verification code ke subscription nahi hota
+        with self.assertRaises(ValueError):
+            subscribers.subscribe({"email": "friend@example.com"}, self.cfg)
         first = subscribers.subscribe(
-            {"email": "  Friend@Example.COM ", "source": "footer"}, self.cfg)
+            {"email": "  Friend@Example.COM ", "source": "footer",
+             "email_token": self._token("friend@example.com")}, self.cfg)
         self.assertTrue(first["ok"])
         self.assertEqual("friend@example.com", first["subscriber"]["email"])
         self.assertFalse(first["welcome_sent"])  # SMTP configured nahi
-        again = subscribers.subscribe({"email": "friend@example.com"}, self.cfg)
+        again = subscribers.subscribe(
+            {"email": "friend@example.com",
+             "email_token": self._token("friend@example.com")}, self.cfg)
         self.assertEqual(first["subscriber"]["id"], again["subscriber"]["id"])
         self.assertEqual(1, len(subscribers.list_subscribers()))
 
     def test_unsubscribe_and_reactivate(self):
-        subscribers.subscribe({"email": "a@b.com"}, self.cfg)
+        email = "a@b.com"
+        token = self._token(email)
+        subscribers.subscribe({"email": email,
+                               "email_token": token}, self.cfg)
         self.assertTrue(subscribers.unsubscribe({"email": "A@B.com"}))
+        # Unsubscribe ne email poori DB se hata di (verification record bhi)
+        self.assertFalse(verify.is_verified(email, token))
         self.assertFalse(subscribers.unsubscribe({"email": "a@b.com"}))
         self.assertEqual([], subscribers.active_emails())
-        subscribers.subscribe({"email": "a@b.com"}, self.cfg)
-        self.assertEqual(["a@b.com"], subscribers.active_emails())
+        # Wapas aana ho to dobara code verify karna parta hai
+        subscribers.subscribe({"email": email,
+                               "email_token": self._token(email)}, self.cfg)
+        self.assertEqual([email], subscribers.active_emails())
 
     def test_digest_sends_only_to_active_and_caps_jobs(self):
-        subscribers.subscribe({"email": "one@x.com"}, self.cfg)
-        subscribers.subscribe({"email": "two@x.com"}, self.cfg)
+        subscribers.subscribe({"email": "one@x.com",
+                               "email_token": self._token("one@x.com")}, self.cfg)
+        subscribers.subscribe({"email": "two@x.com",
+                               "email_token": self._token("two@x.com")}, self.cfg)
         subscribers.unsubscribe({"email": "two@x.com"})
         jobs = [{"title": f"Job {i}", "source": "FPSC"} for i in range(15)]
         with patch.object(subscribers.emailer, "configured", return_value=True), \
@@ -417,19 +560,24 @@ class SubscriberTests(unittest.TestCase):
     def test_digest_skips_without_smtp_or_jobs(self):
         self.assertEqual((0, 0, "no new jobs"),
                          subscribers.send_digest(self.cfg, []))
-        subscribers.subscribe({"email": "a@b.com"}, self.cfg)
+        subscribers.subscribe({"email": "a@b.com",
+                               "email_token": self._token("a@b.com")},
+                              self.cfg)
         with patch.object(subscribers.emailer, "configured", return_value=False):
             reason = subscribers.send_digest(self.cfg, [{"title": "x"}])[2]
         self.assertIn("SMTP", reason)
 
     def test_api_subscribe_roundtrip(self):
         result = api_server.subscribers.subscribe(
-            {"email": "api@x.com", "source": "footer"}, self.cfg)
+            {"email": "api@x.com", "source": "footer",
+             "email_token": self._token("api@x.com")}, self.cfg)
         self.assertTrue(result["ok"])
         listing = api_server.subscribers.list_subscribers()
         self.assertEqual(1, len(listing))
         self.assertEqual("active", listing[0]["status"])
         self.assertTrue(api_server.subscribers.unsubscribe({"email": "api@x.com"}))
+        # Unsubscribe ke baad email + verification dono gayab
+        self.assertEqual(0, len(api_server.subscribers.list_subscribers()))
 
 
 if __name__ == "__main__":

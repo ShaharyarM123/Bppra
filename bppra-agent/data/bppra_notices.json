@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T16:41:08+00:00",
-  "count": 35,
+  "generated_at": "2026-12-05T06:40:59+00:00",
+  "count": 37,
   "sections_ok": [
     "Tenders",
     "EOI",
@@ -27,7 +27,7 @@
       ],
       "id": "9bda86c16cad",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -51,7 +51,7 @@
       ],
       "id": "d35eef827c13",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -75,7 +75,7 @@
       ],
       "id": "ad5ff825502e",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -99,7 +99,7 @@
       ],
       "id": "080b47c57d2f",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -123,7 +123,7 @@
       ],
       "id": "b0ebf6003a18",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -147,7 +147,7 @@
       ],
       "id": "1f2ee7ae1d06",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -171,7 +171,7 @@
       ],
       "id": "08df67e689f6",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -195,7 +195,7 @@
       ],
       "id": "e3cb27516823",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -219,7 +219,7 @@
       ],
       "id": "d34bb96af1f4",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -243,7 +243,7 @@
       ],
       "id": "97340ab3df07",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -267,7 +267,7 @@
       ],
       "id": "8ed0027aa437",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -295,7 +295,7 @@
       ],
       "id": "a8f9efe1c1fd",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -320,7 +320,7 @@
       ],
       "id": "bee62f6ef857",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -348,7 +348,7 @@
       ],
       "id": "025eaaf667c6",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -377,7 +377,7 @@
       ],
       "id": "10950f0bba11",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -406,7 +406,7 @@
       ],
       "id": "5651dd8d3a0f",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -435,7 +435,7 @@
       ],
       "id": "35a913f06eea",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -460,7 +460,7 @@
       ],
       "id": "1d73aeee3caa",
       "first_seen": "2026-12-04T10:40:28+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -484,7 +484,7 @@
       ],
       "id": "26bd491b50f4",
       "first_seen": "2026-12-04T13:10:26+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -508,7 +508,7 @@
       ],
       "id": "a64f79c588e0",
       "first_seen": "2026-12-04T14:10:46+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -536,7 +536,7 @@
       ],
       "id": "759d978abc59",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
@@ -561,7 +561,7 @@
       ],
       "id": "07e09f2ead78",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -585,7 +585,7 @@
       ],
       "id": "b349a6b8362d",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -609,7 +609,7 @@
       ],
       "id": "3f30fc97c79c",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -633,7 +633,7 @@
       ],
       "id": "725dff08d049",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -657,7 +657,7 @@
       ],
       "id": "1752f82114a8",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -681,7 +681,7 @@
       ],
       "id": "be725d78f668",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -705,7 +705,7 @@
       ],
       "id": "3c9d96f6f098",
       "first_seen": "2026-12-02T08:18:17+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
@@ -714,172 +714,90 @@
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627111227983 WSS 1) S/INSTT: OF SOLAR SYSTEM U/C NAGUT 2) S/INSTT: OF SOLAR SYSTEM U/C RASKOH 3) S/INSTT: OF SOLAR SYSTEM U/C ULMARK (UNDR PSDP-NO-4424Z2026.2632 FOR THE YEAR 2026-27 (PACKAGE-6) (Small Civil Works upto 25 Million PKR)",
-      "ref_no": "TSE-2627111227983",
+      "title": "TSE-2627111227683 WSS 1) D/D OF BORE WITH CONSTT: OF W.TANK WSS KILLI ABDUL QADIR JANGLE 2)D/D OF BORE WSS KILLI SAADULLAH TAGAZAI 3)D/D OF BORE WSS KILLI ALAM ZAIB JANGLE 4) D/D OF BORE WSS KILLI ALI DOST SIA TAGAZAI 5) D/D OF BORE WITH CONSTT: OF W.TANK WSS KILLI MUHAMMAD YOUSUF S/O ABDUL GHANI NAROO 6)D/D OF BORE WITH W.TANK WSS KILLI BANGULZAI FIDA AHMED 7) D/D OF BORE FOR WSS SHAWANI. (UNDR PSDP-NO-4424Z2026.2632 FOR THE YEAR 2026-27 ( PACKAGE -1) (Small Civil Works upto 25 Million PKR)",
+      "ref_no": "TSE-2627111227683",
       "department": "Public Health Engineering",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106510"
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106494"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106510"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106494"
         },
         {
           "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/86d20665-bffd-4516-ba07-292fbf60f4e7.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/eb11fece-3805-45dd-add9-3f621c7d2e34.pdf"
         }
       ],
-      "id": "d311e4640668",
-      "first_seen": "2026-12-04T15:10:33+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "id": "994a28f532eb",
+      "first_seen": "2026-12-04T17:40:36+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106510"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106494"
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627111228113 WSS 1) S/INSTT: OF SOLAR SYSTEM FOR WSS KILLI MOLVI HAFEEZULLAH BADINI SHILTAK 2) S/INSTT: OF SOLAR SYSTEM FOR WSS KILLI ABDUL AZIZ M. HASSANI JORKAIN 3) S/INSTT: OF SOLAR SYSTEM FOR WSS KILLI HAFEEZULLAH LORAJA 4) S/INSTT: OF SOLAR SYSTEM FOR WSS RABBAY PATT KHARAN CITY 5) S/INSTT: OF SOLAR SYSTEM FOR INCLUDING WITH INVERTER ,SUBMERSIBLE CABLE WIRE PIPE WITH FRAMES IN VARIOUS AREAS OF DISTRICT KHARAN (UNDR PSDP-NO-4424Z2026.2632 FOR THE YEAR 2026-27 (PACKAGE-7) (Small Civil Works upto 25 Million PKR)",
-      "ref_no": "TSE-2627111228113",
+      "title": "TSE-2627111227973 WSS S/INSTT: OF SOLAR SYSTE FOR WSS 1) KILLI ABDUL QADIR JANGLE 2KILLI BUN BUND 3) KILLI MUHAMMAD ARIF SARAWAN 4) WSS KILLI DASHTKAIN(EAST & WEST) 5)KILLI SARDAR HABIBULLAH FAQIRZAI 6)KILLI HULMARK JORKAIN 7) KILLI FAQIRZAI SHILTAK 8) KILLI INAYATULLAH FAQIRZAI 9) KILLI BUTT GOWASH 10) KILLI BANGULZAI FIDA AHMED (UNDR PSDP-NO-4424Z2026.2632 FOR THE YEAR 2026-27 (PACKAGE-4) (Small Civil Works upto 25 Million PKR)",
+      "ref_no": "TSE-2627111227973",
       "department": "Public Health Engineering",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106526"
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106509"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106526"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106509"
         },
         {
           "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/0dce69eb-8cca-4409-a44b-39d2204cd90e.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/a2697886-61e3-40de-afd6-e6f58b89c241.pdf"
         }
       ],
-      "id": "d32284d90787",
-      "first_seen": "2026-12-04T15:41:16+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "id": "bcf7e7e1764f",
+      "first_seen": "2026-12-05T06:40:59+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106526"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106509"
     },
     {
       "section": "Tenders",
-      "title": "TSE-2627121231271 Procurement of IT Equipments for PDMA Balochistan",
-      "ref_no": "TSE-2627121231271",
-      "department": "Provincial Disaster Management Authority(PDMA)",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106805"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106805"
-        }
-      ],
-      "id": "2327b5f0123f",
-      "first_seen": "2026-12-04T15:41:16+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106805"
-    },
-    {
-      "section": "Tenders",
-      "title": "TSE-2627121231303 CONSTRUCTION OF B/T ROAD FROM SINJAVI NARI DAG ZIARAT (Large Civil Works more than 25 Million PKR)",
-      "ref_no": "TSE-2627121231303",
+      "title": "TSE-2627121231083 CONSTRUCTION OF BT ROAD FROM TARANG BAGHAO TO TAKKHRA HALANI 8 KM AT DISTRICT BARKHAN PSDP No 4405 Z2026.2436 (Large Civil Works more than 25 Million PKR)",
+      "ref_no": "TSE-2627121231083",
       "department": "Communication Works , Physical Planning & HousingDepartment",
       "links": [
         {
           "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106806"
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106800"
         },
         {
           "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106806"
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106800"
         },
         {
           "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/a9bc8647-553a-4cc0-a6c9-9df1d729e5a1.pdf"
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/6d3555ba-ea46-4531-b12c-5cd68c2ad068.pdf"
         }
       ],
-      "id": "77ddfe5311c9",
-      "first_seen": "2026-12-04T16:10:49+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "id": "88fcf546bd3f",
+      "first_seen": "2026-12-04T18:10:24+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document",
         "BOQ Document"
       ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106806"
-    },
-    {
-      "section": "Tenders",
-      "title": "TSE-2627121231313 B/T ROAD FROM KILLI YOUSAF NOHKNI TO MAIN ROAD KALCHAS 1.20 KM PSDP NO 171 Z2026.3610 (Large Civil Works more than 25 Million PKR)",
-      "ref_no": "TSE-2627121231313",
-      "department": "Communication Works , Physical Planning & HousingDepartment",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106814"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106814"
-        },
-        {
-          "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/c6167d9c-6d29-4195-9581-599ca2306ea1.pdf"
-        }
-      ],
-      "id": "38d6f458c768",
-      "first_seen": "2026-12-04T15:41:16+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document",
-        "BOQ Document"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106814"
-    },
-    {
-      "section": "Tenders",
-      "title": "TSE-2627121231343 CONSTRUCTION OF B/T ROAD FROM MANA POI ROAD KHARJIN ZIARAT (Large Civil Works more than 25 Million PKR)",
-      "ref_no": "TSE-2627121231343",
-      "department": "Communication Works , Physical Planning & HousingDepartment",
-      "links": [
-        {
-          "type": "Bidding Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106816"
-        },
-        {
-          "type": "NIT Document",
-          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106816"
-        },
-        {
-          "type": "BOQ Document",
-          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/6ba6372d-b031-4a96-9b6a-c6c2b7a99214.pdf"
-        }
-      ],
-      "id": "094b3e641a4a",
-      "first_seen": "2026-12-04T16:10:49+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
-      "types": [
-        "Bidding Document",
-        "NIT Document",
-        "BOQ Document"
-      ],
-      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106816"
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106800"
     },
     {
       "section": "Tenders",
@@ -897,13 +815,158 @@
         }
       ],
       "id": "97eb6d22cae3",
-      "first_seen": "2026-12-04T16:10:49+00:00",
-      "scraped_at": "2026-12-04T16:41:08+00:00",
+      "first_seen": "2026-12-05T06:40:59+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
       "types": [
         "Bidding Document",
         "NIT Document"
       ],
       "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/BiddingDocument.html?id=106817"
+    },
+    {
+      "section": "Tenders",
+      "title": "TSE-2627121231443 CONSTRUCTION OF B/T ROAD/ DRAIN SOLAR STREET LIGHTS AND HOME SOLARS IN DISTRICT QUETTA (Large Civil Works more than 25 Million PKR)",
+      "ref_no": "TSE-2627121231443",
+      "department": "Local Government Department",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106820"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106820"
+        },
+        {
+          "type": "BOQ Document",
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/a7562543-e4be-497c-a254-12e136af6a56.pdf"
+        }
+      ],
+      "id": "3311c18274bd",
+      "first_seen": "2026-12-05T06:40:59+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document",
+        "BOQ Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106820"
+    },
+    {
+      "section": "Tenders",
+      "title": "TSE-2627121231463 CONSTRUCTION OF B/T ROAD AT SERIYAB DIFFERENT AREA QUETTA (Large Civil Works more than 25 Million PKR)",
+      "ref_no": "TSE-2627121231463",
+      "department": "Local Government Department",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106821"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106821"
+        },
+        {
+          "type": "BOQ Document",
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/e1f7edea-9d66-4e5b-9be4-2d476cb96588.pdf"
+        }
+      ],
+      "id": "28a47fe45384",
+      "first_seen": "2026-12-05T06:40:59+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document",
+        "BOQ Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106821"
+    },
+    {
+      "section": "Tenders",
+      "title": "TSE-2627121231493 CONSTRUCTION OF DRAINAGE & SEWERAGE SYSTEM AT HUB DISTRICT HUB (Large Civil Works more than 25 Million PKR)",
+      "ref_no": "TSE-2627121231493",
+      "department": "Local Government Department",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106822"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106822"
+        },
+        {
+          "type": "BOQ Document",
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/b272a802-c31b-4cf2-8594-7eeae1845ab8.pdf"
+        }
+      ],
+      "id": "f0006b590e9a",
+      "first_seen": "2026-12-05T06:40:59+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document",
+        "BOQ Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106822"
+    },
+    {
+      "section": "Tenders",
+      "title": "TSE-2627121231503 CONSTRUCTION OF DRAINAGE SYSTEM AT DISTRICT SUHBAT PUR (Large Civil Works more than 25 Million PKR)",
+      "ref_no": "TSE-2627121231503",
+      "department": "Local Government Department",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106823"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106823"
+        },
+        {
+          "type": "BOQ Document",
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/67583d1a-2e27-4938-957c-4999221740e7.pdf"
+        }
+      ],
+      "id": "048b0254f93e",
+      "first_seen": "2026-12-05T06:40:59+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document",
+        "BOQ Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106823"
+    },
+    {
+      "section": "Tenders",
+      "title": "TSE-2627121231513 CONSTRUCTION OF DRAINAGE SYSTEM AT PISHIN DISTRICT PISHIN (Large Civil Works more than 25 Million PKR)",
+      "ref_no": "TSE-2627121231513",
+      "department": "Local Government Department",
+      "links": [
+        {
+          "type": "Bidding Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106824"
+        },
+        {
+          "type": "NIT Document",
+          "url": "https://bpptwo.vdc.services:9446/Reports/GoodsProcurement/NITDocument.html?id=106824"
+        },
+        {
+          "type": "BOQ Document",
+          "url": "https://bpptwo.vdc.services:9446/Images/BOQManual/bfbb9784-5673-40e6-994c-74c2cda25555.pdf"
+        }
+      ],
+      "id": "1fa1c594cb98",
+      "first_seen": "2026-12-05T06:40:59+00:00",
+      "scraped_at": "2026-12-05T06:40:59+00:00",
+      "types": [
+        "Bidding Document",
+        "NIT Document",
+        "BOQ Document"
+      ],
+      "url": "https://bpptwo.vdc.services:9446/Reports/Works/BiddingDocumentWorks.html?id=106824"
     }
   ]
 }

@@ -9,6 +9,7 @@ Flow:
 from datetime import datetime, timezone
 
 import storage
+import verify
 from notify import emailer
 
 KINDS = ("job", "notice")
@@ -71,7 +72,7 @@ def recent_log(kind=None, limit=LOG_LIMIT):
 
 
 def create(payload):
-    """Naya alert rule. Returns rule dict."""
+    """Naya alert rule — email verify kiye bina nahi banta. Returns rule dict."""
     kind = str(payload.get("kind") or "").lower()
     if kind not in KINDS:
         raise ValueError("kind must be job or notice")
@@ -82,8 +83,8 @@ def create(payload):
         raise ValueError("add at least one keyword or pick a category/section")
     if len(keywords) > 300 or len(filter_value) > 80:
         raise ValueError("keywords/filter too long")
-    if recipient and not emailer.valid_email(recipient):
-        raise ValueError("invalid recipient email")
+    # Har rule ka recipient verified hona chahiye (code wala step).
+    verify.require(recipient, payload.get("email_token"))
     with storage.connect() as conn:
         cur = conn.execute(
             "INSERT INTO alert_rules (kind, keywords, filter, email,"

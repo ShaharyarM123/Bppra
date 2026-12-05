@@ -1,10 +1,13 @@
-"""Gmail SMTP email - reminders aur important alerts ke liye (free, roz 500).
+"""SMTP email — alerts, verification codes aur digests ke liye.
 
-Credentials:
-  - Username: config.yaml -> notifications.email.username
-  - Password: bppra-agent/.env me HIRELOOM_SMTP_PASSWORD (gitignored!)
-    ya direct environment variable HIRELOOM_SMTP_PASSWORD
-  - Gmail App Password: myaccount.google.com/apppasswords (2FA on karke)
+Credentials (Brevo > Gmail, dono supported):
+  - Brevo (Sendinblue, free ~300/day): .env me
+      HIRELOOM_BREVO_USER     = aapka Brevo account email
+      HIRELOOM_BREVO_PASSWORD = Brevo SMTP key (Settings -> SMTP)
+    Set ho to sari emails smtp-relay.brevo.com se jayengi.
+  - Gmail fallback (free roz 500):
+      HIRELOOM_SMTP_USER + HIRELOOM_SMTP_PASSWORD (Gmail App Password)
+    ya config.yaml -> notifications.email.username
 """
 import os
 import re
@@ -18,7 +21,7 @@ EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 
 
 def valid_email(text):
-    """Basic email format check — subscribe/reminder validation ke liye."""
+    """Basic email format check — subscribe/verification validation ke liye."""
     return bool(text and len(text) <= 254 and EMAIL_RE.match(text.strip()))
 
 
@@ -40,6 +43,20 @@ def _dotenv():
 def smtp_config(config):
     cfg = ((config.get("notifications") or {}).get("email")) or {}
     env = _dotenv()
+    # Brevo (Sendinblue) pehle — set ho to usi se jayegi, warna Gmail.
+    brevo_user = (os.environ.get("HIRELOOM_BREVO_USER")
+                  or env.get("HIRELOOM_BREVO_USER") or "")
+    brevo_pass = (os.environ.get("HIRELOOM_BREVO_PASSWORD")
+                  or env.get("HIRELOOM_BREVO_PASSWORD") or "")
+    if brevo_user and brevo_pass:
+        return {
+            "enabled": bool(cfg.get("enabled", True)),
+            "host": "smtp-relay.brevo.com",
+            "port": 587,
+            "username": brevo_user,
+            "password": brevo_pass,
+            "to": cfg.get("to") or brevo_user,
+        }
     username = (os.environ.get("HIRELOOM_SMTP_USER")
                 or env.get("HIRELOOM_SMTP_USER")
                 or cfg.get("username") or "")
